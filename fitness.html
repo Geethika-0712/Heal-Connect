@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HealConnect - Fitness</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Heal Connect</h1>
+    <p>Your Trusted Health Friend</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="remedies.html">Natural Remedies</a>
+      <a href="fitness.html">Fitness</a>
+      <a href="hospital locator.html">Hospital Locator</a>
+      <a href="diet plans.html">Diet Plans</a>
+      <a href="schemes.html">Medical Schemes</a>
+      <a href="women care.html">Women Care</a>
+      <a href="emergency tips.html">Emergency Tips</a>
+      <a href="skin care.html">Skincare Tips</a>     
+      <a href="games.html">Games</a>
+      <a href="record.html">Health Record</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Fitness Health</h2>
+      <p>Wake up. Work out. Win the day!</p>
+    </section>
+
+    <div id="main-options" class="options">
+      <div class="option" data-category="general">General Fitness</div>
+      <div class="option" data-category="womens">Women's Fitness</div>
+      <div class="option" data-category="weight">Weight Management</div>
+      <div class="option" data-category="senior">Senior Wellness</div>
+      <div class="option" data-category="yoga">Yoga & Flexibility</div>
+    </div>
+
+    <div id="sub-options-container" class="options" style="display:none;"></div>
+
+    <div id="content-box" class="content-box"></div>
+
+    <button id="back-to-main" class="back-btn" style="display:none;">⬅ Back to Main Options</button>
+    <button id="back-to-sub" class="back-btn" style="display:none;">⬅ Back to Sub Options</button>
+  </main>
+
+  <footer>
+    © 2025 Heal Connect. All Rights Reserved.
+  </footer>
+
+  <script>
+    const fitnessData = {
+      general: [
+        {
+          name: "Walking",
+          content: `<h3>Benefits:</h3><p>Improves cardiovascular health, boosts energy, helps in weight management.</p>
+                    <h3>Precautions:</h3><p>Wear proper shoes, stay hydrated, avoid extreme weather.</p>
+                    <h3>Duration:</h3><p>20–30 minutes daily.</p>
+                    <h3>Age Recommendation:</h3><p>All age groups.</p>
+                    <h3>Reference:</h3><p><a href='https://youtube.com/shorts/GiL3VjSTGFY?si=e4-z08T_9AC6xah1' target='_blank'>Watch Walking Tips</a></p>`
+        },
+        {
+          name: "Stretching",
+          content: `<h3>Benefits:</h3><p>Improves flexibility, prevents injuries, enhances posture.</p>
+                    <h3>Precautions:</h3><p>Warm up first, don't overstretch.</p>
+                    <h3>Duration:</h3><p>5–10 minutes daily.</p>
+                    <h3>Age Recommendation:</h3><p>All age groups.</p>
+                    <h3>Reference:</h3><p><a href='https://youtu.be/F5FxwdSMFlw?si=kRRre7bm8W9D1inp' target='_blank'>Full Body Stretch</a></p>`
+        },
+	{
+	  name: "Weight Loss",
+	  content: `<h3>Benefits:</h3><p>Improves metabolism, reduces fat, boosts mood.</p>
+              <h3>Precautions:</h3><p>Start with low-impact cardio, avoid overtraining.</p>
+              <h3>Duration:</h3><p>30 mins/day, 5 times a week.</p>
+              <h3>Age Recommendation:</h3><p>15–50 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/lS6qBCIVFws?si=1vWyfwkDNioPnrhq' target='_blank'>Home Workout</a></p>`
+	},
+	{
+	  name: "Muscle Building",
+	  content: `<h3>Benefits:</h3><p>Increases strength, improves posture, enhances body shape.</p>
+              <h3>Precautions:</h3><p>Start with light weights, use proper form, rest between workouts.</p>
+              <h3>Duration:</h3><p>45–60 mins/day, 4 days a week.</p>
+              <h3>Age Recommendation:</h3><p>18–40 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/lA-diBuGy6I?si=HuirSekFmjGquQWZ' target='_blank'>Muscle Gain Routine</a></p>`
+	},
+	{
+	  name: "Flexibility Training",
+	  content: `<h3>Benefits:</h3><p>Increases joint range, reduces injury risk, improves posture.</p>
+              <h3>Precautions:</h3><p>Avoid bouncing stretches; warm up before stretching.</p>
+              <h3>Duration:</h3><p>15–20 mins/day.</p>
+              <h3>Age Recommendation:</h3><p>All ages.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/9X-4dGjcIcQ?si=6OhJZQywVoBE8saw' target='_blank'>Full Body Stretch</a></p>`
+	},
+	{
+	  name: "Cardio Fitness",
+	  content: `<h3>Benefits:</h3><p>Improves heart health, increases stamina, burns calories.</p>
+              <h3>Precautions:</h3><p>Stay hydrated, avoid overexertion, wear proper shoes.</p>
+              <h3>Duration:</h3><p>30 mins/day, 5 days a week.</p>
+              <h3>Age Recommendation:</h3><p>15–60 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtube.com/shorts/nIiYquMguZM?si=QSgBaS-YmmQpgdP0' target='_blank'>Cardio at Home</a></p>`
+	},
+	{
+	  name: "HIIT Training",
+	  content: `<h3>Benefits:</h3><p>Burns fat fast, improves cardiovascular health, boosts endurance.</p>
+              <h3>Precautions:</h3><p>Warm up properly, avoid if you have joint issues.</p>
+              <h3>Duration:</h3><p>20 mins/session, 3 times a week.</p>
+              <h3>Age Recommendation:</h3><p>18–45 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/bkhgiktiloQ?si=ILSkrpWQ0OvLPRdZ' target='_blank'>HIIT for Beginners</a></p>`
+	},
+	{
+	  name: "Home Workouts",
+	  content:`<h3>Benefits:</h3><p>Convenient, cost-effective, builds consistency.</p>
+              <h3>Precautions:</h3><p>Ensure proper form, use safe space.</p>
+              <h3>Duration:</h3><p>20–30 mins/day.</p>
+              <h3>Age Recommendation:</h3><p>All age groups.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/t9F9gZg42NM?si=lePX9mDuWigmZ0BT' target='_blank'>Full Body Home Workout</a></p>`
+	},
+	{
+	  name: "Core Strengthening",
+	  content: `<h3>Benefits:</h3><p>Supports posture, improves stability, reduces back pain.</p>
+              <h3>Precautions:</h3><p>Avoid if you have spine injury; start slow.</p>
+              <h3>Duration:</h3><p>15–20 mins/day.</p>
+              <h3>Age Recommendation:</h3><p>16–50 years.</p>
+              <h3>Reference:</h3><p><a href='https://www.youtube.com/watch?v=1f8yoFFdkcY' target='_blank'>Core Workout</a></p>`
+	},
+	{
+	  name: "Balance Training",
+	  content: `<h3>Benefits:</h3><p>Improves coordination, prevents falls, strengthens legs.</p>
+              <h3>Precautions:</h3><p>Do near support, avoid slippery surfaces.</p>
+              <h3>Duration:</h3><p>10–15 mins/day.</p>
+              <h3>Age Recommendation:</h3><p>All age groups, especially elderly.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/uth_9K3EmDI?si=tqcumOaaztom6R0m' target='_blank'>Balance Exercises</a></p>`
+	}
+      ],
+      womens: [
+        {
+          name: "PCOS Workouts",
+          content: `<h3>Benefits:</h3><p>Improves hormone balance, reduces insulin resistance.</p>
+                    <h3>Precautions:</h3><p>Start slow, avoid high-impact initially.</p>
+                    <h3>Duration:</h3><p>30 mins, 3–5 times/week.</p>
+                    <h3>Age Recommendation:</h3><p>18–40 years.</p>
+                    <h3>Reference:</h3><p><a href='https://youtu.be/5JvbjrLESPs?si=5fXeBYfRVd5VQzgK' target='_blank'>Best PCOS Exercises</a></p>`
+        },
+        {
+          name: "Postpartum Yoga",
+          content: `<h3>Benefits:</h3><p>Helps recovery, reduces stress and anxiety.</p>
+                    <h3>Precautions:</h3><p>Consult doctor if post C-section, start 6 weeks after delivery.</p>
+                    <h3>Duration:</h3><p>15–20 minutes daily.</p>
+                    <h3>Age Recommendation:</h3><p>New mothers (0–1 year postpartum).</p>
+                    <h3>Reference:</h3><p><a href='https://youtu.be/EH18ikq09BQ?si=QhXod18u-iZpeaMN' target='_blank'>Postpartum Yoga</a></p>`
+        },
+	{
+	  name:  "Prenatal Fitness",
+	  content: `<h3>Benefits:</h3><p>Supports healthy pregnancy, improves mood, reduces back pain.</p>
+              <h3>Precautions:</h3><p>Consult doctor first, avoid lying on back after 1st trimester.</p>
+              <h3>Duration:</h3><p>20–30 mins/day, 5 days a week.</p>
+              <h3>Age Recommendation:</h3><p>Pregnant women of any age.</p>
+              <h3>Reference:</h3><p><a href='='https://youtu.be/quMHccQuH6A?si=YD-SlhgWsWp7CENa' target='_blank'>Prenatal Workout</a></p>`
+	},
+	{
+	  name: "Postnatal Recovery",
+	  content: `<h3>Benefits:</h3><p>Restores core strength, improves posture, enhances recovery.</p>
+              <h3>Precautions:</h3><p>Begin after doctor's clearance, avoid overexertion.</p>
+              <h3>Duration:</h3><p>15–30 mins/day.</p>
+              <h3>Age Recommendation:</h3><p>New mothers (any age).</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/ERAvgQyYlc4?si=kZm5rFobwHEy94bh' target='_blank'>Postnatal Exercise</a></p>`
+	},
+	{
+	  name: "PCOS-Friendly Workouts",
+	  content: `<h3>Benefits:</h3><p>Regulates hormones, helps weight control, reduces stress.</p>
+              <h3>Precautions:</h3><p>Avoid extreme diets and overtraining; maintain consistency.</p>
+              <h3>Duration:</h3><p>30 mins/day, 4–5 days a week.</p>
+              <h3>Age Recommendation:</h3><p>15–40 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtube.com/shorts/czTjubgysr8?si=6BBwLozSStb5YGEk' target='_blank'>PCOS Workout Plan</a></p>`
+	},
+	{
+	  name: "Hormonal Balance Yoga",
+	  content: `<h3>Benefits:</h3><p>Balances hormones, reduces cramps, supports emotional health.</p>
+              <h3>Precautions:</h3><p>Avoid during heavy menstruation if feeling weak.</p>
+              <h3>Duration:</h3><p>20–30 mins/day.</p>
+              <h3>Age Recommendation:</h3><p>16–45 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/XybbAjbBez0?si=Z104L_0fHl0NcO5U' target='_blank'>Yoga for Hormones</a></p>`
+	},
+	{
+	  name: "Menstrual Pain Relief",
+	  content: `<h3>Benefits:</h3><p>Relieves cramps, relaxes muscles, boosts mood.</p>
+              <h3>Precautions:</h3><p>Avoid intense activity during heavy flow.</p>
+              <h3>Duration:</h3><p>15–20 mins during period days.</p>
+              <h3>Age Recommendation:</h3><p>13–45 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtube.com/shorts/12qIR3OU1yw?si=pZ6p4OY6Nr6yQDzL' target='_blank'>Period Pain Yoga</a></p>`
+	},
+	{
+	  name: "Glute & Thigh Toning",
+	  content: `<h3>Benefits:</h3><p>Shapes lower body, strengthens legs, enhances fle78ibility.</p>
+              <h3>Precautions:</h3><p>Use proper form to avoid knee strain.</p>
+              <h3>Duration:</h3><p>20–30 mins/day.</p>
+              <h3>Age Recommendation:</h3><p>16–50 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtube.com/shorts/395hbFhVqv8?si=XKIyf817Z3smkDVA' target='_blank'>Legs & Glutes Workout</a></p>`
+	},
+	{
+	  name: "Weight Loss for Women",
+	  content: `<h3>Benefits:</h3><p>Burns fat, tones muscles, improves energy.</p>
+              <h3>Precautions:</h3><p>Don’t skip meals; combine with healthy diet.</p>
+              <h3>Duration:</h3><p>30–40 mins/day.</p>
+              <h3>Age Recommendation:</h3><p>18–50 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/YJcecddIdWo?si=4jEtMvJCtqPV2tco' target='_blank'>Women Fat Loss</a></p>`
+	},
+	{
+	  name: "Full Body Toning",
+	  content: `<h3>Benefits:</h3><p>Tones muscles, boosts metabolism, improves balance.</p>
+              <h3>Precautions:</h3><p>Use light weights, stay hydrated.</p>
+              <h3>Duration:</h3><p>25–30 mins/day.</p>
+              <h3>Age Recommendation:</h3><p>All adult women.</p>
+              <h3>Reference:</h3><p><a href='https://www.youtube.com/watch?v=2pLT-olgUJs' target='_blank'>Toning Workout</a></p>`
+	},
+	{
+	  name: "Pelvic Floor Strength",
+	  content: `<h3>Benefits:</h3><p>Improves bladder control, supports childbirth recovery.</p>
+              <h3>Precautions:</h3><p>Don’t over-squeeze; breathe normally.</p>
+              <h3>Duration:</h3><p>10 mins/day.</p>
+              <h3>Age Recommendation:</h3><p>Postpartum and middle-aged women.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/v1io7RUEgdY?si=_g3vBfULCbKs-Bpa' target='_blank'>Pelvic Floor Routine</a></p>`
+	},
+	{
+	  name: "Menopause Fitness",
+	  content: `<h3>Benefits:</h3><p>Manages weight, boosts bone health, reduces hot flashes.</p>
+              <h3>Precautions:</h3><p>Avoid high-impact moves if bones are weak.</p>
+              <h3>Duration:</h3><p>30 mins/day, 5 days/week.</p>
+              <h3>Age Recommendation:</h3><p>45+ years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/lcc1ldDn7g4?si=Qx-MMMs28wL82b4B' target='_blank'>Menopause Workout</a></p>`
+	}
+      ],
+      weight: [
+        {
+          name: "Weight Loss",
+          content: `<h3>Benefits:</h3><p>Improves metabolism, reduces fat, boosts mood.</p>
+                    <h3>Precautions:</h3><p>Start with low-impact cardio, avoid overtraining.</p>
+                    <h3>Duration:</h3><p>30 mins/day, 5 times a week.</p>
+                    <h3>Age Recommendation:</h3><p>15–50 years.</p>
+                    <h3>Reference:</h3><p><a href='https://youtu.be/YJcecddIdWo?si=zpFaqYPStkQQJ3dn' target='_blank'>Home Workout</a></p>`
+        },
+        {
+          name: "Weight Gain",
+          content: `<h3>Benefits:</h3><p>Builds lean muscle, improves appetite.</p>
+                    <h3>Precautions:</h3><p>Focus on strength training and protein intake.</p>
+                    <h3>Duration:</h3><p>45 mins, 4 days/week.</p>
+                    <h3>Age Recommendation:</h3><p>18–35 years.</p>
+                    <h3>Reference:</h3><p><a href='https://youtube.com/shorts/cjVgE-afPlc?si=0c_86OZm_VdI2Txl' target='_blank'>Weight Gain Workout</a></p>`
+        },
+	{
+	  name: "Balanced Diet",
+	  content: `<h3>Benefits:</h3><p>Helps maintain healthy weight, supports metabolism, improves immunity.</p>
+              <h3>Precautions:</h3><p>Avoid extreme calorie restrictions, consult a dietitian if needed.</p>
+              <h3>Duration:</h3><p>Follow consistently with 3 proper meals a day.</p>
+              <h3>Age Recommendation:</h3><p>All age groups.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/H8QhO4kAn3E?si=ncogVo3Gv4PiNTDN' target='_blank'>Balanced Diet Explained</a></p>`
+	},
+	{
+	  name:  "Calorie Tracking",
+	  content: `<h3>Benefits:</h3><p>Promotes mindful eating, helps manage portion size, supports weight goals.</p>
+              <h3>Precautions:</h3><p>Don’t obsess over numbers, allow flexibility.</p>
+              <h3>Duration:</h3><p>Track daily for 4–6 weeks minimum.</p>
+              <h3>Age Recommendation:</h3><p>18–50 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/9DGzc5I5TTg?si=YMFAKKNsOgVDEbgP' target='_blank'>How to Count Calories</a></p>`
+	},
+	{
+	  name: "Intermittent Fasting",
+	  content: `<h3>Benefits:</h3><p>Burns fat, improves insulin sensitivity, aids digestion.</p>
+              <h3>Precautions:</h3><p>Avoid if diabetic or underweight, hydrate well.</p>
+              <h3>Duration:</h3><p>Follow 16:8 or 14:10 routine as per comfort.</p>
+              <h3>Age Recommendation:</h3><p>20–45 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/RI5oYIUItN8?si=DPDFntIWPBMNvZtv' target='_blank'>Intermittent Fasting Guide</a></p>`
+	},
+	{
+	  name: "Meal Prepping",
+	  content:`<h3>Benefits:</h3><p>Prevents overeating, saves time, encourages healthy choices.</p>
+              <h3>Precautions:</h3><p>Use clean containers, keep refrigerated.</p>
+              <h3>Duration:</h3><p>Prepare weekly meals every Sunday or as per routine.</p>
+              <h3>Age Recommendation:</h3><p>All ages above 15.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/6dDCYIvP0yY?si=UpkjGyeKsViVsMQS' target='_blank'>Meal Prep for Weight</a></p>`
+	},
+	{
+	  name: "Hydration for Weight Control",
+	  content:`<h3>Benefits:</h3><p>Reduces hunger, flushes toxins, boosts metabolism.</p>
+              <h3>Precautions:</h3><p>Don't overconsume water at once; space it out.</p>
+              <h3>Duration:</h3><p>2.5–3 litres per day consistently.</p>
+              <h3>Age Recommendation:</h3><p>All age groups.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/j6nRwjcLV5s?si=mh2aCFbDd_9Eb3Mr' target='_blank'>Water and Weight Loss</a></p>`
+	},
+	{
+	  name: "Low Carb Diet",
+	  content:`<h3>Benefits:</h3><p>Reduces fat, balances sugar levels, aids faster weight loss.</p>
+              <h3>Precautions:</h3><p>Don't cut carbs fully; include healthy carbs.</p>
+              <h3>Duration:</h3><p>Follow for 4–8 weeks under supervision.</p>
+              <h3>Age Recommendation:</h3><p>20–50 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/OHEHjGJgSnw?si=qGCJUa4DVSnUf7UI' target='_blank'>Low Carb Diet Plan</a></p>`
+	},
+	{
+	  name: "Walking for Weight Control",
+	  content: `<h3>Benefits:</h3><p>Easy to follow, low impact, supports weight loss.</p>
+              <h3>Precautions:</h3><p>Wear proper footwear, start slow.</p>
+              <h3>Duration:</h3><p>30–45 mins daily.</p>
+              <h3>Age Recommendation:</h3><p>All age groups.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/TJLKgWsS7vw?si=av1HdJYb_XR9dqgE' target='_blank'>Walking Workout</a></p>`
+	},
+	{
+	  name: "Sleep and Weight",
+	  content:`<h3>Benefits:</h3><p>Balances hormones, reduces cravings, improves metabolism.</p>
+              <h3>Precautions:</h3><p>Avoid screen time before bed, maintain routine sleep time.</p>
+              <h3>Duration:</h3><p>7–9 hours/night consistently.</p>
+              <h3>Age Recommendation:</h3><p>16–60 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtube.com/shorts/aYV9EWaiz_Y?si=j69HYX7hM48A5upZ' target='_blank'>Sleep and Fat Loss</a></p>`
+	},
+	{
+	  name: "Stress Management",
+	  content: `<h3>Benefits:</h3><p>Prevents emotional eating, improves sleep, reduces belly fat.</p>
+              <h3>Precautions:</h3><p>Don’t ignore signs of chronic stress; seek help if needed.</p>
+              <h3>Duration:</h3><p>10–20 mins of meditation or breathing daily.</p>
+              <h3>Age Recommendation:</h3><p>All ages above 15.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/VpHz8Mb13_Y?si=l6FkA5uoqEtfX_6G' target='_blank'>5 Min Meditation</a></p>`
+	},
+	{
+	  name: "Cheat Meals Strategy",
+	  content: `<h3>Benefits:</h3><p>Boosts metabolism, reduces cravings, supports long-term success.</p>
+              <h3>Precautions:</h3><p>Don’t binge, limit to once a week.</p>
+              <h3>Duration:</h3><p>One cheat meal every 7–10 days.</p>
+              <h3>Age Recommendation:</h3><p>18–50 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtube.com/shorts/skMgSCZo95Q?si=fmLNu_jQg1gLRzZ1' target='_blank'>Cheat Meal Explained</a></p>`
+	}
+      ],
+      senior: [
+        {
+          name: "Chair Exercises",
+          content: `<h3>Benefits:</h3><p>Improves balance, strength, reduces joint pain.</p>
+                    <h3>Precautions:</h3><p>Use sturdy chairs, avoid overexertion.</p>
+                    <h3>Duration:</h3><p>20 mins/day.</p>
+                    <h3>Age Recommendation:</h3><p>60+ years.</p>
+                    <h3>Reference:</h3><p><a href='https://youtu.be/1DYH5ud3zHo?si=NsrHbxwM4lQ0d4GD' target='_blank'>Chair Yoga</a></p>`
+        },
+	{
+	  name: "Joint Mobility Exercises",
+	  content: `<h3>Benefits:</h3><p>Improves flexibility, reduces stiffness, enhances daily movement.</p>
+              <h3>Precautions:</h3><p>Do slow movements, avoid pain-inducing stretches.</p>
+              <h3>Duration:</h3><p>15–20 mins daily.</p>
+              <h3>Age Recommendation:</h3><p>60+ years.</p>
+              <h3>Reference:</h3><p><a href='https://youtube.com/shorts/zX9t5jGovCk?si=5fSp95m18oOhvj1D' target='_blank'>Joint Mobility Routine</a></p>`
+	},
+	{
+	  name: "Chair Yoga",
+	  content: `<h3>Benefits:</h3><p>Enhances balance, reduces stress, improves posture.</p>
+              <h3>Precautions:</h3><p>Use a stable chair, avoid quick movements.</p>
+              <h3>Duration:</h3><p>20–30 mins/day, 4 times/week.</p>
+              <h3>Age Recommendation:</h3><p>60+ years.</p>
+              <h3>Reference:</h3><p><a href='https://youtube.com/shorts/ZdiIw0CXXl4?si=s2BvNgS-u3DEuN0M' target='_blank'>Chair Yoga for Seniors</a></p>`
+	},
+	{
+	  name: "Breathing Exercises",
+	  content: `<h3>Benefits:</h3><p>Improves lung capacity, reduces anxiety, promotes calmness.</p>
+              <h3>Precautions:</h3><p>Avoid breath-holding; do in fresh air.</p>
+              <h3>Duration:</h3><p>10 mins every morning and evening.</p>
+              <h3>Age Recommendation:</h3><p>60+ years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/3BPIBxe6mVs?si=aYH9xVAUftIDfQvo' target='_blank'>Breathing Practice</a></p>`
+	},
+	{
+	  name: "Bone Health Nutrition",
+	  content: `<h3>Benefits:</h3><p>Prevents osteoporosis, strengthens bones, improves immunity.</p>
+              <h3>Precautions:</h3><p>Check calcium & vitamin D intake, avoid excess salt.</p>
+              <h3>Duration:</h3><p>Follow diet daily with rich calcium foods.</p>
+              <h3>Age Recommendation:</h3><p>55+ years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/61QNcRuQRdE?si=Bsx29Ezm6lEuFJtK' target='_blank'>Nutrition for Bones</a></p>`
+	},
+	{
+	  name: "Memory Boosting Activities",
+	  content: `<h3>Benefits:</h3><p>Enhances cognitive function, reduces risk of dementia.</p>
+              <h3>Precautions:</h3><p>Avoid multitasking, take mental breaks.</p>
+              <h3>Duration:</h3><p>15–20 mins/day with brain games or puzzles.</p>
+              <h3>Age Recommendation:</h3><p>60+ years.</p>
+              <h3>Reference:</h3><p><a href='https://youtube.com/shorts/EnCt2Uz96w4?si=hDTBEoL3VyfAFI6R' target='_blank'>Brain Games</a></p>`
+	},
+	{
+	  name: "Fall Prevention Exercises",
+	  content:`<h3>Benefits:</h3><p>Improves balance, strengthens legs, increases confidence in movement.</p>
+              <h3>Precautions:</h3><p>Hold onto a support, wear proper shoes.</p>
+              <h3>Duration:</h3><p>15 mins/day.</p>
+              <h3>Age Recommendation:</h3><p>65+ years.</p>
+              <h3>Reference:</h3><p><a href='https://youtube.com/shorts/i_NBAqqEnWY?si=I9qtOXJwlQafqAUo' target='_blank'>Balance Exercises</a></p>`
+	},
+	{
+	  name: "Light Strength Training",
+	  content: `<h3>Benefits:</h3><p>Maintains muscle mass, supports joint health, boosts metabolism.</p>
+              <h3>Precautions:</h3><p>Use light weights, perform under supervision if new.</p>
+              <h3>Duration:</h3><p>2–3 times/week, 20 mins/session.</p>
+              <h3>Age Recommendation:</h3><p>60–75 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/0UaHYhBX6Rw?si=5Xw4WVXRkYmbIoxW' target='_blank'>Strength Workout Seniors</a></p>`
+	},
+	{
+	  name: "Hydration Habits",
+	  content: `<h3>Benefits:</h3><p>Prevents dehydration, supports kidney function, aids digestion.</p>
+              <h3>Precautions:</h3><p>Don’t rely on thirst; set reminders to drink water.</p>
+              <h3>Duration:</h3><p>1.5–2 litres/day spread throughout the day.</p>
+              <h3>Age Recommendation:</h3><p>All seniors (60+).</p>
+              <h3>Reference:</h3><p><a href='https://youtube.com/shorts/0EoK4mqy5Ms?si=fFxrD6lrMRIkbPd_' target='_blank'>Water Importance</a></p>`
+	},
+	{
+	  name: "Gentle Stretching",
+	  content: `<h3>Benefits:</h3><p>Reduces pain, improves flexibility, prevents stiffness.</p>
+              <h3>Precautions:</h3><p>Warm up before stretching, hold gently without force.</p>
+              <h3>Duration:</h3><p>10–15 mins morning and evening.</p>
+              <h3>Age Recommendation:</h3><p>55+ years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/kfjVFQWWiZw?si=RUFx97ATa9dEV-uR' target='_blank'>Senior Stretch Routine</a></p>`
+	},
+	{
+	  name: "Walking Clubs or Groups",
+	  content: `<h3>Benefits:</h3><p>Promotes social interaction, improves heart health, builds consistency.</p>
+              <h3>Precautions:</h3><p>Choose safe locations, wear walking shoes.</p>
+              <h3>Duration:</h3><p>30 mins/day, preferably in the morning.</p>
+              <h3>Age Recommendation:</h3><p>60–80 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtube.com/shorts/GE3SkbTsBUc?si=G3qkXM2ZMtjkVyXK' target='_blank'>Benefits of Walking</a></p>`
+	}
+      ],
+      yoga: [
+        {
+          name: "Beginner Yoga",
+          content: `<h3>Benefits:</h3><p>Improves flexibility, posture, and mental calmness.</p>
+                    <h3>Precautions:</h3><p>Start slow, avoid holding poses too long.</p>
+                    <h3>Duration:</h3><p>15–20 minutes daily.</p>
+                    <h3>Age Recommendation:</h3><p>All age groups.</p>
+                    <h3>Reference:</h3><p><a href='https://youtu.be/JogJf_8MuN8?si=eDqJNTO9cxpLtlQj' target='_blank'>Yoga Routine</a></p>`
+        },
+	{
+	  name: "Morning Yoga Flow",
+	  content: `<h3>Benefits:</h3><p>Boosts energy, improves flexibility, sets a positive tone for the day.</p>
+              <h3>Precautions:</h3><p>Start slowly; avoid on an empty stomach if you feel weak.</p>
+              <h3>Duration:</h3><p>15–20 mins every morning.</p>
+              <h3>Age Recommendation:</h3><p>All age groups.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/GwR_jzbH8ZY?si=Xs_NdSE8q_8Kye-R' target='_blank'>Morning Yoga Routine</a></p>`
+	},
+	{
+	  name: "Full Body Stretch Yoga",
+	  content: `<h3>Benefits:</h3><p>Releases tension, increases muscle elasticity, enhances mobility.</p>
+              <h3>Precautions:</h3><p>Don’t force deep stretches, breathe slowly.</p>
+              <h3>Duration:</h3><p>20–30 mins/day.</p>
+              <h3>Age Recommendation:</h3><p>15–60 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/hNCqIgl7Pjc?si=Q4F-tZJQqEB92XSl target='_blank'>Full Body Yoga Stretch</a></p>`
+	},
+	{
+	  name: "Hip Opening Yoga",
+	  content: `<h3>Benefits:</h3><p>Improves posture, eases lower back pain, enhances flexibility.</p>
+              <h3>Precautions:</h3><p>Don’t push beyond comfort; hold poses gently.</p>
+              <h3>Duration:</h3><p>15–25 mins/day.</p>
+              <h3>Age Recommendation:</h3><p>16–50 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/GffXQl3zvUI?si=rtlpCi9HpsiD3aFK' target='_blank'>Hip Opening Routine</a></p>`
+	},
+	{
+	  name: "Back Flexibility Yoga",
+	  content: `<h3>Benefits:</h3><p>Strengthens spine, reduces stiffness, prevents back pain.</p>
+              <h3>Precautions:</h3><p>Avoid extreme backbends if you have spine issues.</p>
+              <h3>Duration:</h3><p>20 mins/session, 3–4 times a week.</p>
+              <h3>Age Recommendation:</h3><p>18–55 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/afqgh-w4Cak?si=vL12wBBWsZjW6G3I' target='_blank'>Back Flexibility Flow</a></p>`
+	},
+	{
+	  name: "Yoga for Flexibility (Legs)",
+	  content:`<h3>Benefits:</h3><p>Improves hamstring and hip flexibility, aids in better balance.</p>
+              <h3>Precautions:</h3><p>Warm up first, avoid jerky movements.</p>
+              <h3>Duration:</h3><p>15–30 mins/day.</p>
+              <h3>Age Recommendation:</h3><p>All ages 14+.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/neFgA144o7c?si=6A87aclxUtSm8GFK' target='_blank'>Leg Stretch Yoga</a></p>`
+	},
+	{
+	  name: "Evening Relaxation Yoga",
+	  content: `<h3>Benefits:</h3><p>Calms the mind, releases stress, improves sleep quality.</p>
+              <h3>Precautions:</h3><p>Don’t eat heavy meals before doing it.</p>
+              <h3>Duration:</h3><p>20–25 mins before bedtime.</p>
+              <h3>Age Recommendation:</h3><p>All age groups.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/AZ-o2ak-zW8?si=LvNyIY30b7SrptoU' target='_blank'>Bedtime Yoga</a></p>`
+	},
+	{
+	  name: "Yoga for Athletes",
+	  content: `<h3>Benefits:</h3><p>Enhances performance, improves recovery, increases flexibility.</p>
+              <h3>Precautions:</h3><p>Stretch gently after workouts, avoid pushing tight muscles.</p>
+              <h3>Duration:</h3><p>30 mins/day, post-training.</p>
+              <h3>Age Recommendation:</h3><p>16–40 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/_r8RPkprhVM?si=-29do7KsrQk-ahoH' target='_blank'>Yoga for Athletes</a></p>`
+	},
+	{
+	  name: "Dynamic Stretching",
+	  content: `<h3>Benefits:</h3><p>Warms up muscles, improves range of motion, reduces injury risk.</p>
+              <h3>Precautions:</h3><p>Don’t perform static holds, keep movements smooth.</p>
+              <h3>Duration:</h3><p>10–15 mins before workouts.</p>
+              <h3>Age Recommendation:</h3><p>15–45 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtube.com/shorts/N0U4yVOAhE0?si=G5IOxQoLSc_V_jJ0' target='_blank'>Dynamic Stretches</a></p>`
+	},
+	{
+	  name: "Split Flexibility Training",
+	  content: `<h3>Benefits:</h3><p>Improves leg flexibility, enhances athletic performance, boosts balance.</p>
+              <h3>Precautions:</h3><p>Do not rush the process; warm up properly.</p>
+              <h3>Duration:</h3><p>10–15 mins/day for best results.</p>
+              <h3>Age Recommendation:</h3><p>18–40 years.</p>
+              <h3>Reference:</h3><p><a href='https://youtu.be/Ic68bks6-Wc?si=qBtmVDp1dR5TkDR8' target='_blank'>How to Do Splits</a></p>`
+	}
+      ]
+    };
+
+    const mainOptions = document.getElementById("main-options");
+    const subOptions = document.getElementById("sub-options-container");
+    const contentBox = document.getElementById("content-box");
+    const backToMainBtn = document.getElementById("back-to-main");
+    const backToSubBtn = document.getElementById("back-to-sub");
+
+   let currentCategory = null;
+
+    document.querySelectorAll("#main-options .option").forEach(option => {
+      option.addEventListener("click", () => {
+        currentCategory = option.getAttribute("data-category");
+        showSubOptions(currentCategory);
+      });
+    });
+
+    function showSubOptions(category) {
+      mainOptions.style.display = "none";
+      subOptions.innerHTML = "";
+      contentBox.innerHTML = "";
+      contentBox.style.display = "none";
+      backToMainBtn.style.display = "inline-block";
+      backToSubBtn.style.display = "none";
+
+      fitnessData[category].forEach(item => {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.innerText = item.name;
+       
+        div.addEventListener("click", () => {
+         showContent(item);
+        });
+        subOptions.appendChild(div);
+      });
+
+      subOptions.style.display = "flex";
+    }
+ 
+    function showContent(item) {
+    subOptions.style.display = "none";
+    contentBox.innerHTML = `<h2>${item.name}</h2>${item.content}`;
+    contentBox.style.display = "block";
+    backToSubBtn.style.display = "inline-block";
+  }
+
+    backToMainBtn.onclick = () => {
+      mainOptions.style.display = "flex";
+      subOptions.style.display = "none";
+      contentBox.innerHTML = "";
+      contentBox.style.display = "none";
+      backToMainBtn.style.display = "none";
+      backToSubBtn.style.display = "none";
+    };
+
+    backToSubBtn.onclick = () => {
+      showSubOptions(currentCategory);
+      contentBox.innerHTML = "";
+      backToSubBtn.style.display = "none";
+    };
+  </script>
+</body>
+</html>

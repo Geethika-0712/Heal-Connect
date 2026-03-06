@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diet Plans - Heal Connect</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .filters {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .filters select {
+      padding: 8px 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .card {
+      text-align: center;
+      padding: 15px;
+    }
+
+    .card ul {
+      text-align: left;
+      margin-top: 10px;
+    }
+
+    .card button {
+      margin-top: 10px;
+      padding: 6px 10px;
+      background-color: #3b776b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .card button:hover {
+      background-color: #2f5d54;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Heal Connect</h1>
+    <p>Your Trusted Health Friend</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="remedies.html">Natural Remedies</a>
+      <a href="fitness.html">Fitness</a>
+      <a href="hospital locator.html">Hospital Locator</a>
+      <a href="diet plans.html">Diet Plans</a>
+      <a href="schemes.html">Medical Schemes</a>
+      <a href="women care.html">Women Care</a>
+      <a href="emergency tips.html">Emergency Tips</a>
+      <a href="skin care.html">Skincare Tips</a>     
+      <a href="games.html">Games</a>
+      <a href="record.html">Health Record</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Diet Plans for Your Health Goals</h2>
+      <p>Select a goal to view the best diet recommendations.</p>
+    </section>
+
+<div class="remedies-container">
+  <div class="remedy-box" onclick="showDetails(this, 'PCOS/PCOD')">PCOS/PCOD</div>
+  <div class="remedy-box" onclick="showDetails(this, 'Diabetes')">Diabetes</div>
+  <div class="remedy-box" onclick="showDetails(this, 'Thyroid Issues')">Thyroid Issues</div>
+  <div class="remedy-box" onclick="showDetails(this, 'Heart Health')">Heart Health</div>
+  <div class="remedy-box" onclick="showDetails(this, 'Weight Loss')">Weight Loss</div>
+  <div class="remedy-box" onclick="showDetails(this, 'Weight Gain')">Weight Gain</div>
+  <div class="remedy-box" onclick="showDetails(this, 'Anemia')">Anemia</div>
+  <div class="remedy-box" onclick="showDetails(this, 'Hypertension (High BP)')">Hypertension (High BP)</div>
+  <div class="remedy-box" onclick="showDetails(this, 'Cholesterol Control')">Cholesterol Control</div>
+  <div class="remedy-box" onclick="showDetails(this, 'Pregnancy Diet')">Pregnancy Diet</div>
+  <div class="remedy-box" onclick="showDetails(this, 'Senior Wellness')">Senior Wellness</div>
+  <div class="remedy-box" onclick="showDetails(this, 'Children’s Nutrition')">Children’s Nutrition</div>
+  <div class="remedy-box" onclick="showDetails(this, 'General Immunity Boosting')">General Immunity Boosting</div>
+</div>
+  </main>
+
+<div id="remedy-detail" class="detail-section">
+  <button onclick="hideDetails()" class="back-btn">← Back to Diet Plan</button>
+  <h2 id="remedy-title"></h2>
+  <p id="remedy-description"></p>
+</div>
+
+  <footer>
+    © 2025 Heal Connect. All Rights Reserved.
+  </footer>
+
+  <script>
+    const data = {
+	"PCOS/PCOD": `
+		<h3>Recommended Foods:</h3>
+<p>
+<ul>
+  <li>Whole grains like oats, quinoa, brown rice</li>
+  <li>Leafy greens (spinach, kale, fenugreek)</li>
+  <li>Lean proteins like eggs, chicken breast, tofu</li>
+  <li>Low GI fruits (berries, apples, oranges)</li>
+  <li>Anti-inflammatory foods (turmeric, flaxseeds, walnuts)</li>
+</ul>
+</p>
+
+<h3>Foods to Avoid:</h3>
+<p>
+<ul>
+  <li>Refined sugars and white flour products</li>
+  <li>Processed foods and junk snacks</li>
+  <li>Sugary beverages and sodas</li>
+  <li>Dairy (limit cheese, milk if sensitive)</li>
+  <li>Red meat in excess</li>
+</ul>
+</p>
+
+<h3>Sample Meal Plan (1 day):</h3>
+<p>
+<b>Breakfast:</b> Vegetable oats upma + 1 boiled egg<br>
+<b>Mid-morning:</b> Handful of almonds + 1 apple<br>
+<b>Lunch:</b> Brown rice + dal + sautéed spinach + salad<br>
+<b>Evening:</b> Green tea + roasted chickpeas<br>
+<b>Dinner:</b> Grilled tofu wrap with veggies + lemon water
+</p>
+
+<h3>Diet Tips:</h3>
+<p>
+<ul>
+  <li>Maintain consistent meal times</li>
+  <li>Drink plenty of water (2.5–3 liters/day)</li>
+  <li>Avoid skipping meals</li>
+  <li>Include fiber in each meal</li>
+  <li>Limit caffeine and alcohol</li>
+</ul>
+</p>
+
+<h3>Doctor/Nutritionist Recommendation:</h3>
+<p>Consult an Endocrinologist or Certified Dietician for personalized insulin management diet plans.</p>
+
+<h3>Useful YouTube Reference:</h3>
+<p>
+<a href="https://youtube.com/shorts/LnR1yKbV6GY?si=rQ1jwKVcZrnk8EAX" target="_blank">Best Indian Diet for PCOS</a>
+</p>
+`,
+
+
+      "Diabetes": `
+		<h3>Recommended Foods:</h3>
+<p>
+<ul>
+  <li>Whole grains (millets, quinoa, brown rice)</li>
+  <li>High-fiber vegetables (bottle gourd, bitter gourd, spinach)</li>
+  <li>Low GI fruits (guava, papaya, apple)</li>
+  <li>Legumes and pulses (chickpeas, kidney beans)</li>
+  <li>Healthy fats (nuts, seeds, olive oil)</li>
+</ul>
+</p>
+
+<h3>Foods to Avoid:</h3>
+<p>
+<ul>
+  <li>White rice, white bread, and sugary cereals</li>
+  <li>Sweets, desserts, and sugar-rich foods</li>
+  <li>Fruit juices and sugary drinks</li>
+  <li>Red meat and fried snacks</li>
+  <li>Full-fat dairy (use toned milk instead)</li>
+</ul>
+</p>
+
+<h3>Sample Meal Plan (1 day):</h3>
+<p>
+<b>Breakfast:</b> Vegetable dalia (broken wheat) + 1 boiled egg or sprout salad<br>
+<b>Mid-morning:</b> Buttermilk (low salt) + 1 apple<br>
+<b>Lunch:</b> Bajra roti + mixed vegetable curry + salad<br>
+<b>Evening:</b> Green tea + roasted peanuts<br>
+<b>Dinner:</b> Moong dal soup + sautéed greens + 1 small phulka
+</p>
+
+<h3>Diet Tips:</h3>
+<p>
+<ul>
+  <li>Eat small, frequent meals (every 2.5–3 hours)</li>
+  <li>Avoid long gaps between meals</li>
+  <li>Always combine carbs with protein or fiber</li>
+  <li>Stay physically active (at least 30 mins/day)</li>
+  <li>Monitor blood sugar levels regularly</li>
+</ul>
+</p>
+
+<h3>Doctor/Nutritionist Recommendation:</h3>
+<p>Consult a Diabetologist or Registered Dietitian to tailor the diet based on your HbA1c, sugar levels, and insulin resistance.</p>
+
+<h3>Useful YouTube Reference:</h3>
+<p>
+<a href="https://youtu.be/ad1QVuKrsFc?si=X6efBYABd3U1Ginm" target="_blank">Indian Diet Plan for Diabetes by Dt. Rujuta Diwekar</a>
+</p>
+`,
+"Thyroid Issues": `
+<h3>Recommended Foods:</h3>
+<ul>
+  <li>High-fiber foods: broccoli, cauliflower, leafy greens</li>
+  <li>Lean protein: chicken, tofu, legumes</li>
+  <li>Anti-inflammatory foods: tomatoes, turmeric, fatty fish (salmon)</li>
+  <li>Low GI fruits: berries, apples, pears</li>
+</ul>
+
+<h3>Foods to Avoid:</h3>
+<ul>
+  <li>Refined carbs: white bread, pastries</li>
+  <li>Sugary snacks and beverages</li>
+  <li>Processed foods and red meat</li>
+  <li>Excess dairy</li>
+</ul>
+
+<h3>Sample Meal Plan:</h3>
+<ul>
+  <li><b>Breakfast:</b> Oats with berries and flaxseeds</li>
+  <li><b>Lunch:</b> Quinoa salad with grilled vegetables and chickpeas</li>
+  <li><b>Snack:</b> Handful of almonds or fresh fruit</li>
+  <li><b>Dinner:</b> Grilled salmon with steamed broccoli and brown rice</li>
+</ul>
+
+<h3>Diet Tips:</h3>
+<ul>
+  <li>Eat smaller, frequent meals to balance insulin levels</li>
+  <li>Stay hydrated with at least 2 liters of water daily</li>
+  <li>Limit caffeine and avoid skipping meals</li>
+</ul>
+
+<h3>Doctor/Nutritionist Recommendation:</h3>
+<p>Consult a gynecologist and a certified nutritionist for customized plans, especially if managing weight or irregular cycles.</p>
+
+<h3>Useful YouTube Reference:</h3>
+<p><a href="https://youtu.be/f4iyQqbEaro?si=hGbXsWfVUIiNYY1v" target="_blank">diet for thyroid</a></p>
+`,
+
+"Heart Health": `
+<h3>Recommended Foods:</h3>
+<ul>
+  <li>Oats, barley, and whole grains (rich in soluble fiber)</li>
+  <li>Leafy greens (spinach, kale, methi)</li>
+  <li>Fruits rich in antioxidants (berries, oranges, apples)</li>
+  <li>Fatty fish (salmon, sardines, mackerel) for omega-3s</li>
+  <li>Nuts and seeds (almonds, walnuts, flaxseeds)</li>
+  <li>Olive oil and mustard oil (healthy fats)</li>
+  <li>Legumes and lentils (protein + fiber)</li>
+</ul>
+
+<h3>Foods to Avoid:</h3>
+<ul>
+  <li>Deep-fried and oily foods</li>
+  <li>High-sodium items (pickles, canned soups, chips)</li>
+  <li>Processed meats (sausages, salami, bacon)</li>
+  <li>Full-fat dairy products (replace with low-fat options)</li>
+  <li>Refined carbs and sugar (white bread, sweets, soft drinks)</li>
+</ul>
+
+<h3>Sample Meal Plan:</h3>
+<ul>
+  <li><b>Breakfast:</b> Oats porridge with fruits and flaxseeds</li>
+  <li><b>Lunch:</b> Brown rice with dal, sautéed greens, and salad</li>
+  <li><b>Snack:</b> Roasted almonds or a bowl of sprouts</li>
+  <li><b>Dinner:</b> Grilled fish or tofu with quinoa and steamed vegetables</li>
+</ul>
+
+<h3>Diet Tips:</h3>
+<ul>
+  <li>Control portion sizes to manage weight</li>
+  <li>Drink plenty of water and avoid sugary drinks</li>
+  <li>Use less salt and instead use herbs/spices for flavor</li>
+  <li>Practice weekly meal planning to avoid unhealthy choices</li>
+</ul>
+
+<h3>Doctor/Nutritionist Recommendation:</h3>
+<p>Consult a cardiologist and a certified heart-health dietitian to tailor your diet if you have high blood pressure, cholesterol, or a history of heart disease.</p>
+
+<h3>Useful YouTube Reference:</h3>
+<p><a href="https://youtu.be/TDS7Lq2g3CE?si=3QeYGGa811rgkc83" target="_blank">Heart Healthy Diet</a></p>
+`,
+
+"Weight Loss": `
+<h3>Recommended Foods:</h3>
+<ul>
+  <li>High-fiber vegetables (broccoli, spinach, carrots, cauliflower)</li>
+  <li>Fruits with low glycemic index (berries, apple, grapefruit)</li>
+  <li>Whole grains (brown rice, oats, quinoa)</li>
+  <li>Lean proteins (egg whites, chicken breast, legumes, tofu)</li>
+  <li>Healthy fats in moderation (avocado, nuts, olive oil)</li>
+  <li>Green tea, herbal teas (boost metabolism)</li>
+</ul>
+
+<h3>Foods to Avoid:</h3>
+<ul>
+  <li>Sugary foods and beverages (sweets, soda, energy drinks)</li>
+  <li>Refined carbs (white bread, pasta, bakery items)</li>
+  <li>Deep-fried snacks and fast foods</li>
+  <li>Processed and packaged foods with preservatives</li>
+  <li>Excess salt and sauces (may cause water retention)</li>
+</ul>
+
+<h3>Sample Meal Plan:</h3>
+<ul>
+  <li><b>Breakfast:</b> Oats with skim milk, chia seeds, and fruit</li>
+  <li><b>Lunch:</b> Grilled chicken/tofu with salad and quinoa</li>
+  <li><b>Snack:</b> Cucumber slices or roasted fox nuts (makhana)</li>
+  <li><b>Dinner:</b> Vegetable soup and multigrain chapati with sabzi</li>
+</ul>
+
+<h3>Diet Tips:</h3>
+<ul>
+  <li>Practice portion control and mindful eating</li>
+  <li>Drink 2.5–3 liters of water daily</li>
+  <li>Don’t skip meals; focus on balanced nutrition</li>
+  <li>Eat slowly and chew properly</li>
+  <li>Maintain a calorie deficit (under guidance if needed)</li>
+</ul>
+
+<h3>Doctor/Nutritionist Recommendation:</h3>
+<p>Meet a certified dietitian or weight loss consultant to personalize your plan, especially if you have thyroid or hormonal concerns.</p>
+
+<h3>Useful YouTube Reference:</h3>
+<p><a href="https://youtu.be/uS72rKJoOkU?si=fNVOLBCnuqNUb6VQ" target="_blank">Weight Loss Indian Diet Plan</a></p>
+`,
+
+"Weight Gain": `
+<h3>Recommended Foods:</h3>
+<ul>
+  <li>High-calorie nutritious foods (banana, mango, dates, sweet potato)</li>
+  <li>Protein-rich foods (eggs, paneer, tofu, lentils, chicken breast)</li>
+  <li>Healthy fats (nuts, seeds, ghee, olive oil, peanut butter)</li>
+  <li>Whole milk, yogurt, cheese, smoothies with nuts</li>
+  <li>Complex carbohydrates (brown rice, oats, whole wheat bread)</li>
+</ul>
+
+<h3>Foods to Avoid:</h3>
+<ul>
+  <li>Junk food and processed items (they add fat, not muscle)</li>
+  <li>High-sugar items with no nutritional value (candies, soda)</li>
+  <li>Excess salty snacks that may cause bloating</li>
+</ul>
+
+<h3>Sample Meal Plan:</h3>
+<ul>
+  <li><b>Breakfast:</b> Peanut butter toast with banana and full cream milk</li>
+  <li><b>Lunch:</b> Brown rice with dal, paneer, curd, and ghee</li>
+  <li><b>Snack:</b> Handful of almonds and a fruit smoothie with seeds</li>
+  <li><b>Dinner:</b> Multigrain roti with sabzi, boiled egg or tofu curry</li>
+</ul>
+
+<h3>Diet Tips:</h3>
+<ul>
+  <li>Eat 5–6 small meals throughout the day</li>
+  <li>Increase calorie intake gradually to avoid digestive issues</li>
+  <li>Focus on strength training to gain muscle, not fat</li>
+  <li>Drink protein shakes after workouts</li>
+  <li>Track progress weekly to adjust portions if needed</li>
+</ul>
+
+<h3>Doctor/Nutritionist Recommendation:</h3>
+<p>Consult a certified dietitian or physician to rule out underlying causes of underweight (thyroid, metabolic issues).</p>
+
+<h3>Useful YouTube Reference:</h3>
+<p><a href="https://youtube.com/shorts/TonzGaKpaUQ?si=-T3zFFKpaR-AAOAZ" target="_blank">Healthy Indian Weight Gain Diet plan</a></p>
+`,
+
+"Anemia": `
+<h3>Recommended Foods:</h3>
+<ul>
+  <li>Iron-rich foods: spinach, beetroot, dates, raisins, pomegranate, red meat, chicken liver</li>
+  <li>Vitamin C-rich fruits to enhance iron absorption: oranges, lemon, amla, guava</li>
+  <li>Legumes: lentils, chickpeas, kidney beans</li>
+  <li>Whole grains: brown rice, oats, fortified cereals</li>
+  <li>Eggs, fish (especially sardines and tuna)</li>
+</ul>
+
+<h3>Foods to Avoid:</h3>
+<ul>
+  <li>Tea and coffee during or after meals (they inhibit iron absorption)</li>
+  <li>Calcium-rich foods consumed with iron meals (e.g., milk, cheese)</li>
+  <li>Excess processed foods or junk food</li>
+</ul>
+
+<h3>Sample Meal Plan:</h3>
+<ul>
+  <li><b>Breakfast:</b> Oats with dates and banana + a glass of orange juice</li>
+  <li><b>Lunch:</b> Palak dal with brown rice, beetroot salad, and lemon juice</li>
+  <li><b>Snack:</b> Roasted chana and a guava</li>
+  <li><b>Dinner:</b> Multigrain roti with rajma curry and sautéed spinach</li>
+</ul>
+
+<h3>Diet Tips:</h3>
+<ul>
+  <li>Include Vitamin C with every iron-rich meal to increase absorption</li>
+  <li>Avoid taking calcium and iron supplements together</li>
+  <li>Use cast iron cookware to slightly increase iron content in food</li>
+  <li>Stay hydrated and eat on time to avoid fatigue</li>
+</ul>
+
+<h3>Doctor/Nutritionist Recommendation:</h3>
+<p>Regular consultation with a doctor is advised for blood tests and iron supplement dosage based on anemia severity.</p>
+
+<h3>Useful YouTube Reference:</h3>
+<p><a href="https://youtu.be/8rjccoRDvJQ?si=e01FgDuxCg4QDLxB" target="_blank">Best Iron-Rich Foods for Anemia - Dr. Hansaji Yogendra (The Yoga Institute)</a></p>
+`,
+"Hypertension (High BP)": `
+<h3>Recommended Foods:</h3>
+<ul>
+  <li>Leafy greens (spinach, kale), beets, banana, berries, citrus fruits</li>
+  <li>Low-fat dairy (yogurt, milk), whole grains (oats, brown rice, quinoa)</li>
+  <li>Potassium-rich foods (sweet potatoes, avocado, beans)</li>
+  <li>Fatty fish (salmon, mackerel) rich in omega-3s</li>
+  <li>Unsalted nuts and seeds (almonds, flaxseeds)</li>
+</ul>
+
+<h3>Foods to Avoid:</h3>
+<ul>
+  <li>High-sodium foods (pickles, chips, processed meats, canned soups)</li>
+  <li>Fried foods and saturated fats (butter, ghee, red meat)</li>
+  <li>Excess caffeine and alcohol</li>
+  <li>Packaged and ready-to-eat items</li>
+</ul>
+
+<h3>Sample Meal Plan:</h3>
+<ul>
+  <li><b>Breakfast:</b> Oats with banana and flaxseeds + low-fat milk</li>
+  <li><b>Lunch:</b> Brown rice with dal, steamed vegetables, and cucumber salad</li>
+  <li><b>Snack:</b> Handful of unsalted almonds and a cup of green tea</li>
+  <li><b>Dinner:</b> Quinoa with sautéed spinach and grilled salmon (or tofu)</li>
+</ul>
+
+<h3>Diet Tips:</h3>
+<ul>
+  <li>Follow the DASH (Dietary Approaches to Stop Hypertension) diet pattern</li>
+  <li>Read food labels for sodium content</li>
+  <li>Drink plenty of water and reduce stress</li>
+  <li>Limit daily salt intake to less than 5g (1 teaspoon)</li>
+</ul>
+
+<h3>Doctor/Nutritionist Recommendation:</h3>
+<p>Consult a cardiologist or clinical dietitian to monitor blood pressure and get personalized salt-reduction strategies.</p>
+
+<h3>Useful YouTube Reference:</h3>
+<p><a href="https://youtu.be/MLNMbxD6WDM?si=HWVDXinqx4zNufZw" target="_blank">DASH Diet for High Blood Pressure – Dr. Hansaji Yogendra</a></p>
+`,
+"Cholesterol Control": `
+<h3>Recommended Foods:</h3>
+<ul>
+  <li>Oats, barley, and other whole grains (rich in soluble fiber)</li>
+  <li>Legumes like lentils, chickpeas, and black beans</li>
+  <li>Fruits such as apples, grapes, strawberries, and citrus</li>
+  <li>Fatty fish (salmon, tuna, sardines) with omega-3s</li>
+  <li>Olive oil, nuts (walnuts, almonds), and avocados</li>
+  <li>Soy products (tofu, soy milk)</li>
+</ul>
+
+<h3>Foods to Avoid:</h3>
+<ul>
+  <li>Red meats and processed meats (bacon, sausages)</li>
+  <li>Fried foods and deep-fried snacks</li>
+  <li>Butter, ghee, margarine, and full-fat dairy</li>
+  <li>Refined carbs and sugary foods (pastries, white bread, soda)</li>
+  <li>Trans fats (found in some baked goods and fast foods)</li>
+</ul>
+
+<h3>Sample Meal Plan:</h3>
+<ul>
+  <li><b>Breakfast:</b> Oatmeal topped with berries and chia seeds + green tea</li>
+  <li><b>Lunch:</b> Brown rice with mixed legumes curry and leafy green salad</li>
+  <li><b>Snack:</b> A handful of walnuts or almonds</li>
+  <li><b>Dinner:</b> Grilled salmon or tofu with steamed broccoli and quinoa</li>
+</ul>
+
+<h3>Diet Tips:</h3>
+<ul>
+  <li>Include at least 5–10 grams of soluble fiber daily</li>
+  <li>Cook with olive or sunflower oil instead of saturated fats</li>
+  <li>Exercise daily to boost HDL (good cholesterol)</li>
+  <li>Stay hydrated and limit alcohol consumption</li>
+</ul>
+
+<h3>Doctor/Nutritionist Recommendation:</h3>
+<p>Consult a cardiologist or registered dietitian to monitor lipid profiles and tailor a cholesterol-lowering plan.</p>
+
+<h3>Useful YouTube Reference:</h3>
+<p><a href="https://youtube.com/shorts/ZD07cWV89_M?si=6EyfXxAfoAoVWTbe" target="_blank">Best Diet to Lower Cholesterol Naturally – Dr. Siddhant Bhargava</a></p>
+`,
+
+"Pregnancy Diet": `
+<h3>Recommended Foods:</h3>
+<ul>
+  <li>Folic acid-rich foods: leafy greens, citrus fruits, beans</li>
+  <li>Iron-rich foods: spinach, lentils, fortified cereals</li>
+  <li>Calcium-rich sources: low-fat dairy, almonds, tofu, broccoli</li>
+  <li>Protein: eggs, fish (low mercury), poultry, legumes</li>
+  <li>Whole grains: brown rice, oats, whole wheat bread</li>
+  <li>Fruits and vegetables for vitamins and fiber</li>
+  <li>Healthy fats: avocados, flaxseeds, walnuts</li>
+</ul>
+
+<h3>Foods to Avoid:</h3>
+<ul>
+  <li>Raw or undercooked meats and seafood</li>
+  <li>Unpasteurized milk, soft cheeses, raw eggs</li>
+  <li>Excess caffeine (limit to 200 mg/day)</li>
+  <li>Alcohol and tobacco</li>
+  <li>High-mercury fish (e.g., shark, king mackerel)</li>
+</ul>
+
+<h3>Sample Meal Plan:</h3>
+<ul>
+  <li><b>Breakfast:</b> Whole wheat toast with peanut butter, a boiled egg, and a glass of milk</li>
+  <li><b>Mid-morning Snack:</b> Fresh fruit and a handful of nuts</li>
+  <li><b>Lunch:</b> Brown rice, dal, spinach curry, and curd</li>
+  <li><b>Evening Snack:</b> Vegetable sandwich or boiled corn</li>
+  <li><b>Dinner:</b> Roti, mixed vegetable curry, grilled chicken/tofu, salad</li>
+</ul>
+
+<h3>Diet Tips:</h3>
+<ul>
+  <li>Take prenatal vitamins (as prescribed)</li>
+  <li>Eat small frequent meals to avoid nausea and heartburn</li>
+  <li>Stay hydrated: aim for 8–10 glasses of water daily</li>
+  <li>Include fiber to prevent constipation</li>
+</ul>
+
+<h3>Doctor/Nutritionist Recommendation:</h3>
+<p>Always consult a gynecologist or certified prenatal dietitian to tailor the diet based on trimester and individual needs.</p>
+
+<h3>Useful YouTube Reference:</h3>
+<p><a href="https://youtu.be/_dVuHFdUN0c?si=YrthscHl075NPF6r" target="_blank">Pregnancy Diet Chart (Trimester Wise) – Dr. Hansaji Yogendra</a></p>
+`,
+
+"Senior Wellness": `
+<h3>Recommended Foods:</h3>
+<ul>
+  <li>High-fiber foods: whole grains, fruits, vegetables</li>
+  <li>Calcium-rich foods: low-fat milk, yogurt, leafy greens</li>
+  <li>Lean protein: eggs, legumes, fish, chicken</li>
+  <li>Healthy fats: olive oil, nuts, seeds</li>
+  <li>Foods rich in vitamin B12: fortified cereals, dairy, meat</li>
+  <li>Hydrating foods: cucumbers, soups, watermelon</li>
+</ul>
+
+<h3>Foods to Avoid:</h3>
+<ul>
+  <li>Processed and high-sodium foods (to prevent high BP)</li>
+  <li>Sugary snacks and beverages</li>
+  <li>Deep-fried and high-cholesterol items</li>
+  <li>High-caffeine drinks late in the day (can affect sleep)</li>
+</ul>
+
+<h3>Sample Meal Plan:</h3>
+<ul>
+  <li><b>Breakfast:</b> Oatmeal with banana slices and almonds</li>
+  <li><b>Mid-morning Snack:</b> Buttermilk or a small fruit bowl</li>
+  <li><b>Lunch:</b> Roti, dal, sautéed vegetables, and salad</li>
+  <li><b>Evening Snack:</b> Roasted chana or a boiled egg</li>
+  <li><b>Dinner:</b> Brown rice, vegetable soup, and paneer curry</li>
+</ul>
+
+<h3>Diet Tips:</h3>
+<ul>
+  <li>Eat smaller, more frequent meals for better digestion</li>
+  <li>Ensure enough fluids (soups, water, herbal teas)</li>
+  <li>Chew food slowly and thoroughly</li>
+  <li>Include supplements like vitamin D or calcium if prescribed</li>
+</ul>
+
+<h3>Doctor/Nutritionist Recommendation:</h3>
+<p>Consult a geriatric nutritionist for a personalized plan considering medications, digestion, and chronic health issues.</p>
+
+<h3>Useful YouTube Reference:</h3>
+<p><a href="https://youtube.com/shorts/owKPerULrHg?si=RhYiPo4pehBZw8qL" target="_blank">Healthy Diet Plan for Elderly – Nutrition by Dietitian Jyoti</a></p>
+`,
+
+"Children’s Nutrition": `
+<h3>Recommended Foods:</h3>
+<ul>
+  <li>Milk and dairy products for calcium and vitamin D</li>
+  <li>Whole grains: oats, brown rice, multigrain breads</li>
+  <li>Fruits and vegetables: carrots, bananas, apples, spinach</li>
+  <li>Protein sources: eggs, lentils, beans, lean meat, fish</li>
+  <li>Healthy fats: ghee (in moderation), nuts, seeds, olive oil</li>
+  <li>Iron-rich foods: dates, jaggery, green leafy vegetables</li>
+</ul>
+
+<h3>Foods to Avoid:</h3>
+<ul>
+  <li>Junk food: chips, sugary snacks, sodas</li>
+  <li>Highly processed/packaged foods</li>
+  <li>Too much salt and sugar</li>
+  <li>Caffeinated or energy drinks</li>
+</ul>
+
+<h3>Sample Meal Plan:</h3>
+<ul>
+  <li><b>Breakfast:</b> Vegetable poha + glass of milk</li>
+  <li><b>Mid-morning Snack:</b> Fruit (like banana or apple)</li>
+  <li><b>Lunch:</b> Rice, dal, vegetable curry, curd</li>
+  <li><b>Evening Snack:</b> Whole grain sandwich or boiled corn</li>
+  <li><b>Dinner:</b> Roti, paneer bhurji, sautéed veggies</li>
+</ul>
+
+<h3>Diet Tips:</h3>
+<ul>
+  <li>Encourage children to eat at regular intervals</li>
+  <li>Involve them in choosing and preparing healthy foods</li>
+  <li>Offer water instead of sugary drinks</li>
+  <li>Make meals colorful and fun-looking</li>
+  <li>Include 1 seasonal fruit and 1 vegetable daily</li>
+</ul>
+
+<h3>Doctor/Nutritionist Recommendation:</h3>
+<p>Seek advice from a pediatrician or child nutritionist if your child is underweight, overweight, or has special dietary needs.</p>
+
+<h3>Useful YouTube Reference:</h3>
+<p><a href="https://youtu.be/YimuIdEZSNY?si=upDwxtT3ZkWAJqs8" target="_blank">Balanced Diet for Kids - By Nutritionist Pooja Malhotra</a></p>
+`,
+
+"General Immunity Boosting": `
+<h3>Recommended Foods:</h3>
+<ul>
+  <li>Citrus fruits: oranges, lemons, amla (rich in Vitamin C)</li>
+  <li>Turmeric and ginger: natural anti-inflammatory properties</li>
+  <li>Garlic: helps fight infections and boosts white blood cells</li>
+  <li>Yogurt and probiotics: improve gut health and immunity</li>
+  <li>Green leafy vegetables: spinach, kale, fenugreek</li>
+  <li>Nuts and seeds: almonds, sunflower seeds (rich in vitamin E)</li>
+  <li>Herbal teas: tulsi, chamomile, ginger-lemon tea</li>
+</ul>
+
+<h3>Foods to Avoid:</h3>
+<ul>
+  <li>Excess sugar and sugary drinks</li>
+  <li>Refined carbs and junk food</li>
+  <li>Processed meats and canned foods</li>
+  <li>Too much caffeine and alcohol</li>
+</ul>
+
+<h3>Sample Meal Plan:</h3>
+<ul>
+  <li><b>Morning:</b> Warm water with lemon + soaked almonds</li>
+  <li><b>Breakfast:</b> Vegetable upma + amla juice</li>
+  <li><b>Mid-morning:</b> Fresh fruit bowl (papaya, guava, orange)</li>
+  <li><b>Lunch:</b> Brown rice, dal, green sabzi, curd</li>
+  <li><b>Evening:</b> Ginger-tulsi tea + mixed seeds</li>
+  <li><b>Dinner:</b> Roti, palak paneer, beetroot salad</li>
+</ul>
+
+<h3>Diet Tips:</h3>
+<ul>
+  <li>Drink 2–2.5 liters of water daily</li>
+  <li>Add turmeric to warm milk at night</li>
+  <li>Include colorful fruits and vegetables in every meal</li>
+  <li>Practice mindful eating and reduce stress for better absorption</li>
+</ul>
+
+<h3>Doctor/Nutritionist Recommendation:</h3>
+<p>Immunity can be naturally boosted with healthy lifestyle and nutrition. Consult a nutritionist if you have frequent infections or chronic fatigue.</p>
+
+<h3>Useful YouTube Reference:</h3>
+<p><a href="https://youtu.be/tRpUG_QnENk?si=GAJFED6eifV9WFHE" target="_blank">Top 10 Immunity Boosting Foods – By Luke Coutinho</a></p>
+`
+   };
+
+  function showDetails(box, key) {
+    const detailSection = document.getElementById("remedy-detail");
+    const container = document.querySelector(".remedies-container");
+
+    if (detailSection.style.display === "block" && document.getElementById("remedy-title").innerText === key) {
+      hideDetails();
+      return;
+    }
+
+    container.style.display = "none";
+    detailSection.style.display = "block";
+    document.getElementById("remedy-title").innerHTML = key;
+    document.getElementById("remedy-description").innerHTML = data[key] || "No details available.";
+  }
+ 
+  function hideDetails() {
+    document.getElementById("remedy-detail").style.display = "none";
+    document.querySelector(".remedies-container").style.display = "flex";
+  }
+
+  </script>
+</body>
+</html>

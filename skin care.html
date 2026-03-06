@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skincare Tips - Heal Connect</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #d3f8e2, #e4c1f9);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #0f6e5a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    footer {
+      background-color: #0f6e5a;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 130px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    .option-box, .quiz-box, #problemSection, #remedySection {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+      border: 2px solid #3b776b;
+      border-radius: 10px;
+      background-color: #f9f9f9;
+      text-align: center;
+    }
+    .option {
+      background-color: white;
+      border: 2px solid #3b776b;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .option:hover {
+      background-color: #e0f7f4;
+    }
+    .back-btn, .save-btn {
+      background-color: #3b776b;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+    .save-btn {
+      background-color: #ff9800;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #e6ffee;
+      border: 2px solid #3b776b;
+      border-radius: 8px;
+    }	
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #d0f0f8;
+    }
+    .search-box {
+      margin-bottom: 10px;
+    }
+    .search-box input {
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+  </style></head>
+<body>
+  <header>
+    <h1>Heal Connect</h1>
+    <p>Your Trusted Health Friend</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="remedies.html">Natural Remedies</a>
+      <a href="fitness.html">Fitness</a>
+      <a href="hospital locator.html">Hospital Locator</a>
+      <a href="diet plans.html">Diet Plans</a>
+      <a href="schemes.html">Medical Schemes</a>
+      <a href="women care.html">Women Care</a>
+      <a href="emergency tips.html">Emergency Tips</a>
+      <a href="skin care.html">Skincare Tips</a>     
+      <a href="games.html">Games</a>
+      <a href="record.html">Health Record</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="option-box" id="skinTypeSection">
+      <h2>Select Your Skin Type</h2>
+      <div class="option" onclick="showProblems('normal')">Normal Skin</div>
+      <div class="option" onclick="showProblems('dry')">Dry Skin</div>
+      <div class="option" onclick="showProblems('oily')">Oily Skin</div>
+      <div class="option" onclick="showProblems('combination')">Combination Skin</div>
+      <div class="option" onclick="showProblems('sensitive')">Sensitive Skin</div>
+      <div class="option" onclick="showQuiz()">Know My Skin Type?</div>
+    </section>
+
+    <section class="option-box" id="quizSection" style="display:none">
+  <h2>Skin Type Quiz</h2>
+
+  <label>1. After washing your face, how does it feel after 1 hour?</label>
+  <select id="q1">
+    <option value="">--Select--</option>
+    <option value="dry">Tight or flaky</option>
+    <option value="oily">Shiny and greasy</option>
+    <option value="normal">Soft and comfortable</option>
+    <option value="combination">Shiny in T-zone only</option>
+  </select><br><br>
+
+  <label>2. Do you experience frequent breakouts?</label>
+  <select id="q2">
+    <option value="">--Select--</option>
+    <option value="oily">Yes, very often</option>
+    <option value="sensitive">Yes, with irritation</option>
+    <option value="normal">Rarely</option>
+  </select><br><br>
+
+  <label>3. How does your skin react to new products?</label>
+  <select id="q3">
+    <option value="">--Select--</option>
+    <option value="sensitive">Itches or burns</option>
+    <option value="normal">No change</option>
+    <option value="dry">Feels drier</option>
+  </select><br><br>
+
+  <label>4. How does your skin feel by the end of the day?</label>
+  <select id="q4">
+    <option value="">--Select--</option>
+    <option value="oily">Greasy or shiny</option>
+    <option value="dry">Tight or itchy</option>
+    <option value="combination">Greasy in T-zone, dry elsewhere</option>
+    <option value="normal">Still feels balanced</option>
+  </select><br><br>
+
+  <label>5. How visible are your pores?</label>
+  <select id="q5">
+    <option value="">--Select--</option>
+    <option value="oily">Large and visible</option>
+    <option value="normal">Not very noticeable</option>
+    <option value="dry">Small and barely visible</option>
+  </select><br><br>
+
+  <label>6. Do you feel the need to moisturize often?</label>
+  <select id="q6">
+    <option value="">--Select--</option>
+    <option value="dry">Yes, very often</option>
+    <option value="sensitive">Yes, due to irritation</option>
+    <option value="normal">Sometimes</option>
+  </select><br><br>
+
+  <button onclick="predictSkinType()">Submit Quiz</button>
+  <button class="back-btn" onclick="goBackToTypes()">Back</button>
+  <div id="quizResult" class="result"></div>
+</section>
+
+
+    <section class="option-box" id="problemSection" style="display:none">
+      <button class="back-btn" onclick="goBackToTypes()">⬅ Back to Skin Types</button>
+      <h2>Select Your Skin Problem</h2>
+      <div class="option" onclick="showRemedies('acne')">Acne</div>
+      <div class="option" onclick="showRemedies('dark_circles')">Dark Circles</div>
+      <div class="option" onclick="showRemedies('pigmentation')">Pigmentation</div>
+      <div class="option" onclick="showRemedies('blackheads')">Blackheads</div>
+      <div class="option" onclick="showRemedies('redness')">Redness</div>
+      <div class="option" onclick="showRemedies('wrinkles')">Wrinkles</div>
+      <div class="option" onclick="showRemedies('dullness')">Dullness</div>
+      <div class="option" onclick="showRemedies('tanning')">Tanning</div>
+    </section>
+
+    <section class="option-box" id="remedySection" style="display:none">
+      <button class="back-btn" onclick="goBackToProblems()">⬅ Back to Problems</button>
+      <h2 id="remedyTitle"></h2>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search remedies..." onkeyup="filterRemedies()">
+      </div>
+      <table>
+        <thead>
+          <tr><th>Remedy Name</th><th>Preparation</th><th>Application</th><th>Duration</th><th>Benefits</th></tr>
+        </thead>
+        <tbody id="remedyTable"></tbody>
+      </table>
+      <button class="save-btn" onclick="saveRemedies()">💾 Save Remedies</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Heal Connect. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    let selectedSkinType = null;
+    let currentRemedies = [];
+
+    const remedyData = {
+  normal: {
+    acne: [
+      ["Neem Paste", "Crush neem leaves to a paste", "Apply on acne spots", "15 mins, 3x/week", "Kills bacteria and soothes skin"],
+      ["Aloe Vera", "Extract fresh gel", "Apply directly on face", "Nightly", "Hydrates and reduces inflammation"],
+      ["Green Tea Steam", "Boil green tea and let face absorb steam", "Steam face", "5 mins, weekly", "Opens pores and reduces oil"]
+    ],
+    dark_circles: [
+      ["Cucumber Slices", "Cut and chill cucumber slices", "Place on eyes", "10 mins, daily", "Soothes and reduces puffiness"],
+      ["Potato Juice", "Grate and extract potato juice", "Soak cotton and apply", "15 mins, daily", "Reduces dark pigmentation"]
+    ],
+    pigmentation: [
+      ["Honey & Lemon", "Mix equal parts of honey and lemon", "Apply to spots", "10 mins, alternate days", "Brightens skin"],
+      ["Orange Peel Mask", "Mix dried peel powder with yogurt", "Apply on face", "15 mins, 2x/week", "Improves complexion"]
+    ],
+    blackheads: [
+  ["Egg White Mask", "Whisk egg white and apply", "Peel off when dry", "2x/week", "Tightens skin and removes blackheads"],
+  ["Lemon & Salt Scrub", "Mix lemon juice with a pinch of salt", "Rub gently on affected areas", "2–3 mins, 1x/week", "Naturally exfoliates and tightens pores"],
+  ["Tomato Rub", "Slice fresh tomato", "Rub on nose and chin", "5 mins, daily", "Cleans pores and reduces blackheads"]
+],
+ redness: [
+      ["Oatmeal Mask", "Grind oats and mix with milk", "Apply thick paste", "15 mins, as needed", "Soothes irritation"],
+       ["Chamomile Tea Compress", "Steep chamomile tea", "Apply with cloth", "10 mins, daily", "Calms irritation and reduces redness"]
+     ],
+
+    wrinkles: [
+      ["Banana Mask", "Mash ripe banana", "Apply gently on face", "20 mins, 2x/week", "Reduces fine lines"],
+      ["Egg White & Olive Oil", "Mix egg white with a few drops of olive oil", "Apply gently", "15 mins, weekly", "Firms skin and provides moisture"]
+    ],
+    dullness: [
+      ["Papaya Scrub", "Mash papaya with sugar", "Massage face gently", "5 mins, 2x/week", "Brightens skin"],
+      ["Orange Juice Dab", "Squeeze fresh orange juice", "Dab gently with cotton on face", "10 mins, daily", "Brightens and refreshes skin"],
+       ["Yogurt & Honey Mask", "Mix 1 tbsp yogurt with 1 tsp honey", "Apply evenly", "15 mins, 2x/week", "Adds glow and hydrates skin"]
+    ],
+    tanning: [
+      ["Tomato & Yogurt", "Blend tomato with yogurt", "Apply evenly", "15 mins, daily", "Reduces tan"],
+       ["Aloe Vera & Lemon", "Mix aloe vera gel with a few drops of lemon juice", "Apply evenly", "10 mins, 3x/week", "Lightens tan and cools skin"]
+    ]
+  },
+  dry: {
+    acne: [
+      ["Honey & Cinnamon", "Mix 1 tbsp honey with 1/2 tsp cinnamon", "Apply on acne", "15 mins, 2x/week", "Moisturizes and kills bacteria"],
+      ["Avocado Paste", "Mash ripe avocado", "Apply evenly", "20 mins, 2x/week", "Deep hydration and healing"]
+    ],
+    dark_circles: [
+      ["Almond Oil", "Use a few drops of almond oil", "Massage under eyes", "Overnight, daily", "Improves circulation"],
+      ["Castor Oil", "Apply with clean finger", "Gently rub under eyes", "Nightly", "Reduces wrinkles and dark tone"]
+    ],
+    pigmentation: [
+      ["Milk & Turmeric", "Mix turmeric in raw milk", "Apply evenly on face", "10 mins, 3x/week", "Lightens pigmentation"],
+      ["Papaya Pulp", "Mash ripe papaya", "Apply as mask", "15 mins, 2x/week", "Exfoliates and lightens"]
+    ],
+    redness: [
+      ["Oatmeal Mask", "Grind oats and mix with milk", "Apply thick paste", "15 mins, as needed", "Soothes irritation"],
+       ["Chamomile Tea Compress", "Steep chamomile tea", "Apply with cloth", "10 mins, daily", "Calms irritation and reduces redness"]
+     ],
+   blackheads: [
+  ["Egg White Mask", "Whisk egg white and apply", "Peel off when dry", "2x/week", "Tightens skin and removes blackheads"],
+  ["Lemon & Salt Scrub", "Mix lemon juice with a pinch of salt", "Rub gently on affected areas", "2–3 mins, 1x/week", "Naturally exfoliates and tightens pores"],
+  ["Tomato Rub", "Slice fresh tomato", "Rub on nose and chin", "5 mins, daily", "Cleans pores and reduces blackheads"]
+],
+    wrinkles: [
+      ["Olive Oil", "Warm a few drops", "Massage gently", "Nightly", "Moisturizes deeply"],
+      ["Avocado & Almond Oil", "Mash avocado and mix with 1 tsp almond oil", "Apply on face", "20 mins, 2x/week", "Deeply hydrates and softens wrinkles"],
+      ["Milk Cream Mask", "Use fresh malai (milk cream)", "Apply thick layer", "15 mins, nightly", "Softens and plumps skin"]
+    ],
+    dullness: [
+      ["Honey & Milk", "Mix 1 tsp honey with milk", "Apply evenly", "10 mins, daily", "Nourishes and adds glow"],
+       ["Banana & Honey Pack", "Mash banana with 1 tsp honey", "Apply on face", "20 mins, 2x/week", "Deep nourishment and glow"],
+        ["Coconut Milk Mask", "Soak cotton in coconut milk", "Apply all over face", "15 mins, daily", "Softens and revives dull skin"]
+
+    ],
+    tanning: [
+      ["Sandalwood & Rosewater", "Mix sandalwood powder with rose water", "Apply thick layer", "15 mins, 3x/week", "Cools and brightens"],
+       ["Milk & Saffron", "Soak saffron strands in raw milk overnight", "Apply with cotton", "10 mins, daily", "Improves skin tone and reduces tan"]
+    ]
+  },
+  oily: {
+    acne: [
+      ["Clay Mask", "Mix multani mitti with rose water", "Apply as a thin layer", "15 mins, 2x/week", "Absorbs oil and clears pores"],
+      ["Tea Tree Oil", "Dilute with water", "Dab on spots", "Nightly", "Reduces acne and inflammation"],
+      ["Apple Cider Toner", "Dilute ACV with water", "Apply with cotton pad", "Once daily", "Restores pH and clears skin"]
+    ],
+    dark_circles: [
+      ["Cold Milk Pads", "Dip cotton pads in cold milk", "Place under eyes", "10 mins daily", "Brightens and refreshes"],
+      ["Chilled Green Tea Bags", "Refrigerate used green tea bags", "Place on eyes", "10 mins, daily", "Reduces puffiness"]
+    ],
+    pigmentation: [
+      ["Tomato Pulp", "Mash tomato and strain juice", "Apply to face", "10 mins, alt. days", "Natural bleaching"],
+      ["Yogurt & Honey", "Mix 2 tbsp yogurt with 1 tsp honey", "Apply evenly", "15 mins, 3x/week", "Moisturizes and evens skin"]
+    ],
+    blackheads: [
+      ["Baking Soda Scrub", "Mix with water into paste", "Rub gently on nose", "1–2 mins, weekly", "Exfoliates and removes heads"],
+      ["Apple Cider Vinegar Toner", "Dilute 1 part ACV with 2 parts water", "Apply with cotton", "Daily", "Clears and tightens pores"],
+       ["Multani Mitti Pack", "Mix multani mitti with rose water", "Apply on oily zones", "15 mins, 2x/week", "Absorbs oil and removes blackheads"]
+    ],
+redness: [
+      ["Oatmeal Mask", "Grind oats and mix with milk", "Apply thick paste", "15 mins, as needed", "Soothes irritation"],
+      ],
+    wrinkles: [
+      ["Egg White", "Whisk egg white", "Apply on wrinkles", "15 mins, 2x/week", "Tightens skin"],
+      ["Cucumber & Egg White", "Blend cucumber and egg white", "Apply a thin layer", "15 mins, 2x/week", "Tightens pores and reduces lines"],
+      ["Lemon & Honey", "Mix 1 tsp lemon juice with honey", "Apply gently", "10 mins, every alternate day", "Brightens and firms skin"]
+    ],
+    dullness: [
+      ["Lemon Juice Toner", "Dilute lemon juice with water", "Use with cotton", "Daily", "Adds glow and clarity"],
+       ["Tomato & Cucumber Juice", "Blend tomato and cucumber", "Apply with cotton", "10 mins, daily", "Reduces oil and boosts radiance"],
+        ["Besan & Rose Water", "Mix gram flour with rose water", "Apply evenly", "15 mins, 2x/week", "Removes dead skin and brightens"]
+     ],
+    tanning: [
+      ["Cucumber & Lemon", "Blend cucumber with lemon juice", "Apply to tanned areas", "10 mins, daily", "Soothes and removes tan"],
+       ["Multani Mitti Pack", "Mix multani mitti with rose water", "Apply as a paste", "15 mins, 2x/week", "Cools skin and removes tan"]
+    ]
+  },
+  combination: {
+    acne: [
+      ["Charcoal Mask", "Mix charcoal powder with water", "Apply to T-zone", "10 mins, 2x/week", "Detoxifies pores"],
+      ["Cucumber Toner", "Juice cucumber and refrigerate", "Use as toner", "Daily", "Reduces oil and refreshes"]
+    ],
+    dark_circles: [
+      ["Mint Paste", "Grind mint leaves", "Apply under eyes", "5–10 mins, 3x/week", "Cools and brightens"],
+      ["Honey & Milk", "Mix 1 tsp honey and milk", "Apply under eyes", "Daily", "Moisturizes and lightens"]
+    ],
+    pigmentation: [
+      ["Cucumber & Aloe", "Blend cucumber & aloe gel", "Apply on spots", "15 mins, daily", "Soothes skin"],
+      ["Potato Juice", "Grate and extract juice", "Apply with cotton", "10 mins, daily", "Fades spots"]
+    ],
+    blackheads: [
+      ["Gelatin Peel Mask", "Mix gelatin and milk, heat and apply", "Peel when dry", "Once weekly", "Removes blackheads"],
+      ["Green Tea Scrub", "Mix used green tea leaves with honey", "Gently scrub T-zone", "2 mins, 2x/week", "Antioxidant-rich and gentle exfoliation"],
+      ["Rice Flour Mask", "Mix rice flour with curd", "Apply on T-zone", "10 mins, weekly", "Exfoliates and reduces blackheads"]
+    ],
+   redness: [
+   ["Chamomile Tea Compress", "Steep chamomile tea", "Apply with cloth", "10 mins, daily", "Calms irritation and reduces redness"]
+   ],
+
+    wrinkles: [
+      ["Coconut Milk Dab", "Soak cotton in fresh coconut milk", "Dab gently", "10 mins, daily", "Improves elasticity"],
+      ["Papaya & Honey", "Mash papaya and mix with honey", "Apply evenly", "15 mins, 2x/week", "Boosts collagen and hydrates T-zone"],
+      ["Oatmeal & Yogurt", "Mix ground oats with plain yogurt", "Apply as a mask", "15 mins, weekly", "Gently exfoliates and smooths lines"]
+    ],
+    dullness: [
+      ["Rice Water Rinse", "Collect water from soaked rice", "Use as final rinse", "Daily", "Brightens and refreshes"],
+       ["Green Tea & Honey", "Mix brewed green tea with honey", "Apply evenly", "15 mins, 2x/week", "Rejuvenates and evens tone"],
+        ["Papaya & Lemon", "Mash papaya and add a few drops lemon", "Apply to T-zone", "10 mins, 2x/week", "Adds glow and removes dullness"]
+     ],
+    tanning: [
+      ["Gram Flour Pack", "Mix gram flour with curd & lemon", "Apply thick paste", "15 mins, 3x/week", "Reduces tan"],
+       ["Potato & Honey", "Grate potato and mix with 1 tsp honey", "Apply on tanned areas", "15 mins, daily", "Fades pigmentation and tan"]
+    ]
+  },
+  sensitive: {
+    acne: [
+      ["Calendula Cream", "Use store-bought calendula", "Apply gently", "Daily", "Reduces redness"],
+      ["Chamomile Compress", "Steep chamomile tea", "Apply with soft cloth", "10 mins, daily", "Soothes skin"]
+    ],
+    dark_circles: [
+      ["Rose Water", "Use chilled rose water", "Soak cotton and place on eyes", "10 mins, daily", "Reduces puffiness"],
+      ["Cucumber Gel", "Use organic cucumber gel", "Apply gently under eyes", "10 mins, daily", "Calms and hydrates"]
+    ],
+    pigmentation: [
+      ["Licorice Gel", "Apply store-bought gel", "Evenly apply", "Nightly", "Lightens spots"],
+      ["Sandalwood Paste", "Mix sandalwood with rose water", "Apply on dark areas", "15 mins, 3x/week", "Cools and fades marks"]
+    ],
+    redness: [
+      ["Oatmeal & Yogurt", "Mix ground oats and plain yogurt", "Apply as a mask", "10 mins, as needed", "Reduces redness"]
+    ],
+    wrinkles: [
+      ["Aloe Vera & Vitamin E", "Mix aloe gel with vitamin E oil", "Apply gently", "Nightly", "Heals and softens"],
+      ["Rosehip Oil Massage", "Use 2–3 drops rosehip oil", "Gently massage on face", "Nightly", "Improves elasticity and soothes skin"]
+    ],
+ blackheads: [
+      ["Gelatin Peel Mask", "Mix gelatin and milk, heat and apply", "Peel when dry", "Once weekly", "Removes blackheads"],
+      ["Green Tea Scrub", "Mix used green tea leaves with honey", "Gently scrub T-zone", "2 mins, 2x/week", "Antioxidant-rich and gentle exfoliation"]
+     ],
+  dullness: [
+      ["Chamomile Mist", "Use chamomile tea as mist", "Spray lightly", "Twice daily", "Refreshes and soothes"],
+       ["Cucumber & Rose Water", "Blend cucumber with rose water", "Apply as a mist or mask", "10 mins, daily", "Soothes and brightens skin"],
+        ["Chamomile & Aloe Gel", "Mix chamomile tea with aloe gel", "Apply thin layer", "10 mins, daily", "Hydrates and gently revives skin"]
+
+    ],
+    tanning: [
+      ["Cucumber & Aloe", "Blend cucumber with aloe gel", "Apply thick layer", "15 mins, daily", "Cools and removes tan"],
+       ["Sandalwood & Rose Water", "Mix sandalwood powder with rose water", "Apply evenly", "15 mins, 2x/week", "Calms redness and reduces tan"]
+
+    ]
+  }
+};
+
+    function showProblems(type) {
+      selectedSkinType = type;
+      document.getElementById("skinTypeSection").style.display = "none";
+      document.getElementById("quizSection").style.display = "none";
+      document.getElementById("problemSection").style.display = "block";
+    }
+
+    function goBackToTypes() {
+      selectedSkinType = null;
+      document.getElementById("skinTypeSection").style.display = "block";
+      document.getElementById("quizSection").style.display = "none";
+      document.getElementById("problemSection").style.display = "none";
+      document.getElementById("remedySection").style.display = "none";
+      document.getElementById("quizResult").innerHTML = "";
+    }
+
+    function goBackToProblems() {
+      document.getElementById("problemSection").style.display = "block";
+      document.getElementById("remedySection").style.display = "none";
+    }
+
+    function showQuiz() {
+      document.getElementById("skinTypeSection").style.display = "none";
+      document.getElementById("quizSection").style.display = "block";
+    }
+
+    function predictSkinType() {
+      let counts = {};
+      ['q1', 'q2', 'q3'].forEach(id => {
+        const val = document.getElementById(id).value;
+        if (val) counts[val] = (counts[val] || 0) + 1;
+      });
+      const result = Object.entries(counts).sort((a,b) => b[1] - a[1])[0];
+      selectedSkinType = result ? result[0] : null;
+      document.getElementById("quizResult").innerHTML = selectedSkinType ?
+        `<h3>Your Skin Type is: <span style='color:#00695c'>${selectedSkinType.toUpperCase()}</span></h3>` :
+        `<h3>Unable to determine your skin type. Try again.</h3>`;
+    }
+
+    function showRemedies(problem) {
+      const remedies = remedyData[selectedSkinType]?.[problem] || [["No remedies found", "-", "-", "-", "-"]];
+      const tableBody = document.getElementById("remedyTable");
+      const title = document.getElementById("remedyTitle");
+      title.textContent = `${problem.replace('_', ' ')} remedies for ${selectedSkinType}`;
+      tableBody.innerHTML = "";
+      currentRemedies = remedies;
+      remedies.forEach(row => {
+        const tr = document.createElement("tr");
+        row.forEach(cell => {
+          const td = document.createElement("td");
+          td.textContent = cell;
+          tr.appendChild(td);
+        });
+        tableBody.appendChild(tr);
+      });
+      document.getElementById("problemSection").style.display = "none";
+      document.getElementById("remedySection").style.display = "block";
+    }
+
+    function filterRemedies() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const tableBody = document.getElementById("remedyTable");
+      tableBody.innerHTML = "";
+      currentRemedies.forEach(row => {
+        if (row.join(" ").toLowerCase().includes(input)) {
+          const tr = document.createElement("tr");
+          row.forEach(cell => {
+            const td = document.createElement("td");
+            td.textContent = cell;
+            tr.appendChild(td);
+          });
+          tableBody.appendChild(tr);
+        }
+      });
+    }
+
+    function saveRemedies() {
+      const table = document.getElementById("remedyTable").outerHTML;
+      const blob = new Blob([table], { type: 'text/html' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `${selectedSkinType}_remedies.html`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
+
+idhii codeee skinacre dhi

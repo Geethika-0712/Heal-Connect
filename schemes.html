@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medical Schemes - Heal Connect</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .filters {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .filters input, .filters select {
+      padding: 8px;
+      margin: 5px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .applied {
+      background-color: #b6fcb6;
+    }
+
+    .card button {
+      margin-top: 10px;
+      padding: 6px 10px;
+      background-color: #0f6e5a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .card button:hover {
+      background-color: #0c594a;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Heal Connect</h1>
+    <p>Your Trusted Health Friend</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="remedies.html">Natural Remedies</a>
+      <a href="fitness.html">Fitness</a>
+      <a href="hospital locator.html">Hospital Locator</a>
+      <a href="diet plans.html">Diet Plans</a>
+      <a href="schemes.html">Medical Schemes</a>
+      <a href="women care.html">Women Care</a>
+      <a href="emergency tips.html">Emergency Tips</a>
+      <a href="skin care.html">Skincare Tips</a>     
+      <a href="games.html">Games</a>
+      <a href="record.html">Health Record</a>
+
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Government Medical Schemes</h2>
+      <p>Explore health schemes available in Andhra Pradesh, Telangana, and across India.</p>
+    </section>
+
+    <section class="filters">
+      <input type="text" id="searchInput" placeholder="Search by scheme name..." oninput="filterSchemes()" />
+      <select id="stateFilter" onchange="filterSchemes()"></select>
+    </section>
+
+    <section class="features" id="schemeList">
+      <!-- Scheme cards rendered here -->
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Heal Connect. All Rights Reserved.
+  </footer>
+
+  <script>
+    const schemes =[
+  {
+    name: "Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (PM-JAY)",
+    eligibility: "Families listed under SECC 2011 or holding RSBY cards. Recently extended to gig workers and citizens aged 70+.",
+    description: "Covers ₹5 lakh per family annually for hospitalization under secondary and tertiary care. Pan-India scheme.",
+    state: "all",
+    link: "https://pmjay.gov.in"
+  },
+  {
+    name: "Central Government Health Scheme (CGHS)",
+    eligibility: "Central government employees, pensioners, and dependents in CGHS-covered cities.",
+    description: "Provides comprehensive outpatient and inpatient medical care via CGHS wellness centers.",
+    state: "all",
+    link: "https://cghs.mohfw.gov.in/AHIMSG5/hissso/Login"
+  },
+  {
+    name: "Employees’ State Insurance Scheme (ESIC)",
+    eligibility: "Employees earning ≤ ₹21,000/month in ESIC-registered establishments.",
+    description: "Medical, maternity, disability, and dependent coverage for insured employees and families.",
+    state: "all",
+    link: "https://www.esic.gov.in"
+  },
+  {
+    name: "Rashtriya Arogya Nidhi (RAN)",
+    eligibility: "BPL families needing critical care in super-specialty government hospitals.",
+    description: "Financial aid for life-threatening diseases under treatment in government institutions.",
+    state: "all",
+    link: "https://mohfw.gov.in/?q=en/major-programmes/poor-patients-financial-assistance/rashtriya-arogya-nidhi"
+  },
+  {
+    name: "Aarogyasri Health Care Trust (Telangana)",
+    eligibility: "Residents of Telangana with White Ration Card or income less than ₹5 lakh/year.",
+    description: "Covers ₹5 lakh per family/year for surgeries, therapies, and hospitalizations.",
+    state: "Telangana",
+    link: "https://rajivaarogyasri.telangana.gov.in/ASRI2.0/"
+  },
+  {
+    name: "Mahatma Jyotiba Phule Jan Arogya Yojana (MJPJAY) – Maharashtra",
+    eligibility: "BPL and Orange Ration Card holders, farmers, orphans, tribal communities in Maharashtra.",
+    description: "Covers ₹1.5 lakh/year, merged with Ayushman Bharat to offer up to ₹5 lakh.",
+    state: "Maharashtra",
+    link: "https://www.jeevandayee.gov.in"
+  },
+  {
+    name: "Karunya Health Scheme (Kerala)",
+    eligibility: "BPL and lower-income APL families with annual income < ₹3 lakh.",
+    description: "Financial aid up to ₹5 lakh for major ailments requiring hospitalization.",
+    state: "Kerala",
+    link: "https://sha.kerala.gov.in/?page_id=110&lang=en"
+  },
+  {
+    name: "Janani Suraksha Yojana (JSY)",
+    eligibility: "Pregnant women aged 19+ from BPL category; ASHA worker-assisted deliveries.",
+    description: "Cash incentives to promote institutional deliveries across rural and urban areas.",
+    state: "all",
+    link: "https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=822&lid=221"
+  },
+  {
+    name: "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+    eligibility: "Individuals aged 18–70 with a savings bank account (auto-debit).",
+    description: "Accidental death/disability insurance with ₹2 lakh cover for ₹12/year.",
+    state: "all",
+    link: "https://jansuraksha.gov.in/Forms-PMSBY.aspx"
+  },
+  {
+    name: "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+    eligibility: "18–50 years old with a savings account and consent to auto-debit.",
+    description: "Life insurance coverage of ₹2 lakh for an annual premium of ₹330.",
+    state: "all",
+    link: "https://financialservices.gov.in/beta/en/pmsby"
+  },
+  {
+    name: "National Programme for Health Care of the Elderly (NPHCE)",
+    eligibility: "Senior citizens aged 60+ visiting public health centers.",
+    description: "Free geriatric OPD services, physiotherapy, and palliative care.",
+    state: "all",
+    link: "https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=971&lid=164"
+  },
+  {
+    name: "Universal Immunization Programme (UIP)",
+    eligibility: "All infants and pregnant women in India.",
+    description: "Free vaccines against diseases like measles, polio, diphtheria, TB, and hepatitis.",
+    state: "all",
+    link: "https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=824&lid=220"
+  },
+  {
+    name: "Mukhya Mantri Amrutam Yojana – Gujarat",
+    eligibility: "Families below poverty line and those with income below ₹4 lakh/year.",
+    description: "Cashless treatment up to ₹10 lakh/year in empaneled hospitals.",
+    state: "Gujarat",
+    link: "https://ma.gujarat.gov.in/"
+  },
+  {
+    name: "CM Comprehensive Health Insurance Scheme (CMCHIS) – Tamil Nadu",
+    eligibility: "Residents with income below ₹72,000/year and ration card.",
+    description: "Covers hospitalization and major surgeries up to ₹5 lakh per family/year.",
+    state: "Tamil Nadu",
+    link: "https://www.cmchistn.com"
+  },
+  {
+    name: "Biju Swasthya Kalyan Yojana (BSKY) – Odisha",
+    eligibility: "NFSA/SFSS cardholders; rural income ≤ ₹5 lakh, urban ≤ ₹6 lakh.",
+    description: "Free treatment up to ₹5 lakh (₹10 lakh for women) in empaneled hospitals.",
+    state: "Odisha",
+    link: "https://bsky.odisha.gov.in"
+  },
+  {
+    name: "Mukhya Mantri Chiranjeevi Swasthya Bima Yojana – Rajasthan",
+    eligibility: "All families including BPL, NFSA, SECC cardholders in Rajasthan.",
+    description: "₹25 lakh health insurance coverage per family annually.",
+    state: "Rajasthan",
+    link: "https://chiranjeeviapp.rajasthan.gov.in/webapp/"
+  },
+  {
+    name: "Swasthya Sathi – West Bengal",
+    eligibility: "All West Bengal residents not covered under other schemes.",
+    description: "₹5 lakh cashless treatment per year via smart card system.",
+    state: "West Bengal",
+    link: "https://swasthyasathi.gov.in"
+  },
+  {
+    name: "Mukhyamantri Yuva Swasthya Yojana – Madhya Pradesh",
+    eligibility: "Youth aged 15–29 across the state.",
+    description: "Health screening, awareness, and treatment for youth-specific conditions.",
+    state: "Madhya Pradesh",
+    link: "https://health.mp.gov.in"
+  },
+  {
+    name: "Mukhyamantri Bal Hriday Yojana – Chhattisgarh",
+    eligibility: "Children from BPL families with congenital heart disease.",
+    description: "Free heart surgery and pediatric cardiac care for children.",
+    state: "Chhattisgarh",
+    link: "https://cghealth.nic.in"
+  },
+  {
+    name: "Deen Dayal Swasthya Seva Yojana (DDSSY) – Goa",
+    eligibility: "Goa residents with DDSSY card and valid domicile proof.",
+    description: "Cashless insurance up to ₹4 lakh per family per year.",
+    state: "Goa",
+    link: "https://goaonline.gov.in"
+  },
+  {
+    name: "Chief Minister's Arogya Arunachal Yojana (CMAAY) – Arunachal Pradesh",
+    eligibility: "All permanent residents of Arunachal Pradesh.",
+    description: "Medical reimbursement and cashless coverage up to ₹5 lakh.",
+    state: "Arunachal Pradesh",
+    link: "https://cmaay.com"
+  },
+  {
+    name: "Atal Amrit Abhiyan – Assam",
+    eligibility: "Assam residents with annual income below ₹5 lakh.",
+    description: "Free treatment for six major diseases up to ₹2 lakh/year.",
+    state: "Assam",
+    link: "https://atalamritabhiyan.assam.gov.in"
+  },
+{
+  name: "Dr. YSR Aarogyasri Scheme",
+  eligibility: "Families with annual income ≤ ₹5 lakh and White Ration Card holders in Andhra Pradesh.",
+  description: "Provides free medical treatment up to ₹25 lakh/year for serious illnesses and surgeries in empaneled hospitals.",
+  state: "Andhra Pradesh",
+  link: "https://drntrvaidyaseva.ap.gov.in/"
+},
+{
+  name: "Dr. YSR Arogya Asara",
+  eligibility: "Beneficiaries of Dr. YSR Aarogyasri who undergo surgery and require recovery support.",
+  description: "Provides post-treatment financial assistance up to ₹5,000–₹10,000 to cover recovery period expenses after hospital discharge.",
+  state: "Andhra Pradesh",
+  link: "https://drntrvaidyaseva.ap.gov.in/aarogya-aasara"
+},
+{
+  name: "Dr. YSR Baby Kit Scheme",
+  eligibility: "Mothers delivering babies in government hospitals in Andhra Pradesh.",
+  description: "Provides free baby kits with clothing, hygiene essentials, and blankets to promote neonatal care and institutional delivery.",
+  state: "Andhra Pradesh",
+  link: "https://hmfw.ap.gov.in"
+}
+
+];
+
+    const appliedSchemes = new Set(JSON.parse(localStorage.getItem("appliedSchemes")) || []);
+
+    function renderSchemes() {
+      const list = document.getElementById("schemeList");
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const state = document.getElementById("stateFilter").value;
+
+      list.innerHTML = "";
+
+      schemes.forEach(scheme => {
+        const matchesSearch = scheme.name.toLowerCase().includes(search);
+        const matchesState = state === "all" || scheme.state === state;
+
+        if (matchesSearch && matchesState) {
+          const isApplied = appliedSchemes.has(scheme.name);
+          const card = document.createElement("div");
+          card.className = "card" + (isApplied ? " applied" : "");
+          card.innerHTML = `
+            <h3>${scheme.name}</h3>
+            <p><strong>Eligibility:</strong> ${scheme.eligibility}</p>
+            <p>${scheme.description}</p>
+            <a href="${scheme.link}" target="_blank">Apply on Official Site</a>
+            <br/>
+            <button onclick="markAsApplied('${scheme.name}')">
+              ${isApplied ? "✔ Applied" : "Mark as Applied"}
+            </button>
+          `;
+          list.appendChild(card);
+        }
+      });
+    }
+
+    function markAsApplied(schemeName) {
+      appliedSchemes.add(schemeName);
+      localStorage.setItem("appliedSchemes", JSON.stringify([...appliedSchemes]));
+      renderSchemes();
+    }
+
+    function filterSchemes() {
+      renderSchemes();
+    }
+
+function populateStateDropdown() {
+  const stateFilter = document.getElementById("stateFilter");
+  stateFilter.innerHTML = ""; // Clear existing options
+
+  // Add the "All Regions" option first
+  const allOption = document.createElement("option");
+  allOption.value = "all";
+  allOption.textContent = "All Regions";
+  stateFilter.appendChild(allOption);
+
+  const states = new Set();
+
+  schemes.forEach(scheme => {
+    if (scheme.state && scheme.state !== "all") {
+      states.add(scheme.state);
+    }
+  });
+
+  // Sort and add state options
+  Array.from(states).sort().forEach(state => {
+    const option = document.createElement("option");
+    option.value = state;
+    option.textContent = state;
+    stateFilter.appendChild(option);
+  });
+}
+
+
+window.onload = function () {
+  populateStateDropdown();
+  renderSchemes();
+};
+  </script>
+</body>
+</html>

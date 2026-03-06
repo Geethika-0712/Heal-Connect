@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Emergency Tips - Heal Connect</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #d3f8e2, #e4c1f9);
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0f6e5a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    footer {
+      background-color: #0f6e5a;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 130px;
+    }
+
+    nav a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .symptom-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .symptom-option {
+      background: #ffffff;
+      border: 2px solid #3b776b;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      width: 160px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .symptom-option:hover {
+      background-color: #dff7f3;
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .tips-container {
+      margin-top: 30px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .tip-box {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      background: #e8fdf9;
+      border-left: 5px solid #3b776b;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+
+    .tip-box.show {
+      display: block;
+      opacity: 1;
+    }
+
+    .tip-box h3 {
+      margin-top: 0;
+      color: #3b776b;
+    }
+
+    .tip-box img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 250px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    /* Back to Top Button */
+    #topBtn {
+      display: none;
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #0f6e5a;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    #topBtn:hover {
+      background: #12886e;
+    }
+
+    @media (max-width: 600px) {
+      .symptom-option {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Heal Connect</h1>
+    <p>Your Trusted Health Friend</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="remedies.html">Natural Remedies</a>
+      <a href="fitness.html">Fitness</a>
+      <a href="hospital locator.html">Hospital Locator</a>
+      <a href="diet plans.html">Diet Plans</a>
+      <a href="schemes.html">Medical Schemes</a>
+      <a href="women care.html">Women Care</a>
+      <a href="emergency tips.html">Emergency Tips</a>
+      <a href="skin care.html">Skincare Tips</a>     
+      <a href="games.html">Games</a>
+      <a href="record.html">Health Record</a>
+    </nav>
+  </header>
+
+
+  <main>
+    <section class="intro">
+      <h2>Emergency First Aid Options</h2>
+      <p>Click on any emergency condition to view what to do immediately.</p>
+    </section>
+
+    <div class="symptom-grid">
+      <div class="symptom-option" onclick="showTip('bleeding')">Bleeding</div>
+      <div class="symptom-option" onclick="showTip('burns')">Burns</div>
+      <div class="symptom-option" onclick="showTip('choking')">Choking</div>
+      <div class="symptom-option" onclick="showTip('fainting')">Fainting</div>
+      <div class="symptom-option" onclick="showTip('nosebleed')">Nosebleed</div>
+      <div class="symptom-option" onclick="showTip('heartattack')">Heart Attack</div>
+      <div class="symptom-option" onclick="showTip('seizure')">Seizure</div>
+      <div class="symptom-option" onclick="showTip('stroke')">Stroke</div>
+      <div class="symptom-option" onclick="showTip('fracture')">Fracture</div>
+      <div class="symptom-option" onclick="showTip('asthma')">Asthma Attack</div>
+      <div class="symptom-option" onclick="showTip('poisoning')">Poisoning</div>
+      <div class="symptom-option" onclick="showTip('shock')">Electric Shock</div>
+    </div>
+
+    <div class="tips-container">
+      <div class="tip-box" id="tip-bleeding">
+        <h3>Bleeding</h3>
+        <p><b>What to do:</b> Apply direct pressure with a clean cloth or bandage.<br>
+        <b>How to do:</b> Elevate the wound above heart level if possible.<br>
+        <b>Medicine:</b> Antiseptic and sterile bandage.</p>
+        <iframe src="https://www.youtube.com/embed/qhOyXTm9XwY" title="Bleeding First Aid"></iframe>
+      </div>
+
+     <div class="tip-box" id="tip-burns">
+  <h3>Burns</h3>
+  <p>
+    <b>What to do:</b> Run cool (not cold) water over the burn for 10–15 minutes.<br>
+    <b>How to do:</b> Do not use ice. Cover with sterile gauze.<br>
+    <b>Medicine:</b> Burn creams or aloe vera gel.
+  </p>
+
+  <iframe 
+    width="100%" 
+    height="250" 
+    src="https://www.youtube.com/embed/XGnLkUty69g" 
+    title="First Aid: How to Treat Burns" 
+    frameborder="0" 
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+    allowfullscreen>
+  </iframe>
+</div>
+
+
+
+
+      <div class="tip-box" id="tip-choking">
+        <h3>Choking</h3>
+        <p><b>What to do:</b> Perform Heimlich maneuver.<br>
+        <b>How to do:</b> Stand behind, make fist and thrust upward under ribcage.<br>
+        <b>Medicine:</b> None; act immediately.</p>
+        <iframe src="https://www.youtube.com/embed/PA9hpOnvtCk" title="Choking First Aid"></iframe>
+      </div>
+
+      <div class="tip-box" id="tip-fainting">
+        <h3>Fainting</h3>
+        <p><b>What to do:</b> Lay the person flat and elevate their legs.<br>
+        <b>How to do:</b> Loosen tight clothes, give fresh air.<br>
+        <b>Medicine:</b> Only if advised after medical help.</p>
+        <iframe src="https://www.youtube.com/embed/ddHKwkMwNyI"" title="Fainting Tips"></iframe>
+      </div>
+
+      <div class="tip-box" id="tip-nosebleed">
+        <h3>Nosebleed</h3>
+        <p><b>What to do:</b> Sit upright, lean slightly forward.<br>
+        <b>How to do:</b> Pinch nostrils together for 10 minutes.<br>
+        <b>Medicine:</b> Saline spray if dryness is the cause.</p>
+        <iframe src="https://www.youtube.com/embed/z95eB_fDknQ" title="Stop Nosebleed Video"></iframe>
+      </div>
+
+      <div class="tip-box" id="tip-heartattack">
+        <h3>Heart Attack</h3>
+        <p><b>What to do:</b> Call emergency services immediately.<br>
+        <b>How to do:</b> Keep person calm and seated.<br>
+        <b>Medicine:</b> If available, give aspirin (unless allergic).</p>
+        <iframe src="https://www.youtube.com/embed/vYWFVebej5A" title="Heart Attack First Aid"></iframe>
+      </div>
+
+      <div class="tip-box" id="tip-seizure">
+        <h3>Seizure</h3>
+        <p><b>What to do:</b> Clear the area around the person to prevent injury.<br>
+        <b>How to do:</b> Place something soft under their head, turn them on their side.<br>
+        <b>Medicine:</b> Only prescribed meds after seizure ends.</p>
+        <iframe src="https://www.youtube.com/embed/1SMFUwyEafw" title="Seizure First Aid"></iframe>
+      </div>
+
+      <div class="tip-box" id="tip-stroke">
+        <h3>Stroke</h3>
+        <p><b>What to do:</b> Call emergency services immediately.<br>
+        <b>How to do:</b> Note time of symptoms, keep person calm.<br>
+        <b>Medicine:</b> None unless prescribed. Time is crucial.</p>
+        <iframe src="https://www.youtube.com/embed/PhH9a0kIwmk" title="Stroke Emergency Response"></iframe>
+      </div>
+
+      <div class="tip-box" id="tip-fracture">
+        <h3>Fracture</h3>
+        <p><b>What to do:</b> Immobilize the limb.<br>
+        <b>How to do:</b> Use a splint or padding, avoid moving the injured part.<br>
+        <b>Medicine:</b> Painkillers under guidance.</p>
+        <iframe src="https://www.youtube.com/embed/2v8vlXgGXwE" title="Fracture tips"></iframe>
+       </div>
+
+      <div class="tip-box" id="tip-asthma">
+        <h3>Asthma Attack</h3>
+        <p><b>What to do:</b> Help person sit upright and stay calm.<br>
+        <b>How to do:</b> Use their inhaler (usually blue reliever).<br>
+        <b>Medicine:</b> Inhaler, 2 puffs every 30–60 seconds (max 10 puffs).</p>
+        <iframe src="https://www.youtube.com/embed/hdVKpUR513M" title="Asthma First Aid"></iframe>
+      </div>
+
+      <div class="tip-box" id="tip-poisoning">
+        <h3>Poisoning</h3>
+        <p><b>What to do:</b> Identify the substance and call poison control or emergency.<br>
+        <b>How to do:</b> Do not induce vomiting unless advised.<br>
+        <b>Medicine:</b> Activated charcoal (only if advised).</p>
+        <iframe src="https://www.youtube.com/embed/b2ieb8BZJuY" title="Poisoning Response"></iframe>
+      </div>
+
+      <div class="tip-box" id="tip-shock">
+        <h3>Electric Shock</h3>
+        <p><b>What to do:</b> Disconnect the source of electricity.<br>
+        <b>How to do:</b> Use a dry, non-metallic object. Do not touch victim with bare hands.<br>
+        <b>Medicine:</b> CPR if unresponsive. Call emergency.</p>
+        <iframe src="https://www.youtube.com/embed/xDQi1I04mXc" title="Electric Shock First Aid"></iframe>
+      </div>
+    </div>
+  </main>
+
+  <button id="topBtn" onclick="scrollToTop()">↑</button>
+
+  <footer>
+    © 2025 Heal Connect. All Rights Reserved.
+  </footer>
+
+  <script>
+    function showTip(tipId) {
+      const allTips = document.querySelectorAll('.tip-box');
+      const targetTip = document.getElementById('tip-' + tipId);
+      allTips.forEach(tip => tip.classList.remove('show'));
+      if (!targetTip.classList.contains('show')) {
+        targetTip.classList.add('show');
+        window.scrollTo({ top: targetTip.offsetTop - 100, behavior: 'smooth' });
+      }
+    }
+
+    window.onscroll = function() {
+      const btn = document.getElementById("topBtn");
+      if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
+        btn.style.display = "block";
+      } else {
+        btn.style.display = "none";
+      }
+    };
+
+    function scrollToTop() {
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+  </script>
+
+</body>
+</html>

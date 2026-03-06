@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Health Record - HealConnect</title>
+  <style>
+    body {font-family: 'Segoe UI', sans-serif; background:linear-gradient(to right, #d3f8e2, #e4c1f9); margin:0;}
+header {
+  background-color: #0f6e5a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+footer {
+  background-color: #0f6e5a;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  margin-top: 130px;
+}
+    nav a {color:white; margin:0 15px; text-decoration:none; font-size:bold; font-weight:bold;}
+    .container {max-width:700px; margin:30px auto; background:#fff; padding:20px;
+      border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.08);}
+    h2 {text-align:center; color:#265a52;}
+    .form-group {margin-bottom:12px;}
+    label {display:block; font-weight:600; margin-bottom:6px;}
+    input[type="text"],input[type="password"],input[type="file"]{
+      width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;}
+    button{background:#3b776b;color:#fff;border:none;padding:10px 14px;border-radius:6px;cursor:pointer;}
+    button.secondary{background:#6fa89a;}
+    .hidden{display:none;}
+    .file-list{margin-top:16px;background:#fafafa;border:1px solid #eee;padding:12px;border-radius:8px;}
+    .file-list li{margin-bottom:8px;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Heal Connect</h1>
+    <p>Your Trusted Health Friend</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="remedies.html">Natural Remedies</a>
+      <a href="fitness.html">Fitness</a>
+      <a href="hospital locator.html">Hospital Locator</a>
+      <a href="diet plans.html">Diet Plans</a>
+      <a href="schemes.html">Medical Schemes</a>
+      <a href="women care.html">Women Care</a>
+      <a href="emergency tips.html">Emergency Tips</a>
+      <a href="skin care.html">Skincare Tips</a>     
+      <a href="games.html">Games</a>
+      <a href="record.html">Health Record</a>
+    </nav>
+  </header>
+
+<div class="container">
+  <h2>Health Record - HealConnect</h2>
+
+  <!-- LOGIN -->
+  <div id="auth-section">
+    <div class="form-group">
+      <label>Phone Number:</label>
+      <input type="text" id="phone" placeholder="Enter your phone number"/>
+    </div>
+    <div class="form-group">
+      <label>Password (DOB):</label>
+      <input type="password" id="dob" placeholder="Enter your DOB (yyyy-mm-dd)"/>
+    </div>
+    <div class="button-group">
+      <button onclick="login()">Login</button>
+      <button class="secondary" onclick="showSignUp()">Sign Up</button>
+    </div>
+  </div>
+
+  <!-- SIGNUP -->
+  <div id="signup-section" class="hidden">
+    <h3>Sign Up</h3>
+    <div class="form-group">
+      <label>Your Name:</label>
+      <input type="text" id="signup-name"/>
+    </div>
+    <div class="form-group">
+      <label>Phone Number:</label>
+      <input type="text" id="signup-phone"/>
+    </div>
+    <div class="form-group">
+      <label>Password (DOB):</label>
+      <input type="password" id="signup-password" placeholder="yyyy-mm-dd"/>
+    </div>
+    <div class="button-group">
+      <button onclick="signup()">Submit</button>
+      <button class="secondary" onclick="hideSignUp()">Back</button>
+    </div>
+  </div>
+
+  <!-- UPLOAD -->
+  <div id="upload-section" class="hidden">
+    <hr>
+    <h3>Upload Hospital Report</h3>
+    <div class="form-group">
+      <label>Your Name:</label>
+      <input type="text" id="user-name"/>
+    </div>
+    <div class="form-group">
+      <label>Hospital Name:</label>
+      <input type="text" id="hospital-name"/>
+    </div>
+    <div class="form-group">
+      <label>Report Title:</label>
+      <input type="text" id="file-title"/>
+    </div>
+    <div class="form-group">
+      <label>Select Report File (PDF, Image, DOC):</label>
+      <input type="file" id="report-file"/>
+    </div>
+    <div class="button-group">
+      <button onclick="uploadFile()">Upload</button>
+      <button class="secondary" onclick="logout()">Logout</button>
+    </div>
+    <div class="file-list" id="file-list">
+      <h4>Your Reports:</h4>
+      <ul id="user-files"></ul>
+    </div>
+  </div>
+</div>
+  <footer>
+    © 2025 Heal Connect. All Rights Reserved.
+  </footer>
+
+<script type="module">
+  import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+  const SUPABASE_URL = "https://rzmiqzsfwlljigbfiwlg.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ6bWlxenNmd2xsamlnYmZpd2xnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTA0MjI2OTQsImV4cCI6MjA2NTk5ODY5NH0.lFblIqLYsGm1PtHLF4a-jHeSYU0UY_hjUkjpZYnF2Ak";  
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const USERS_TABLE = "users";
+  const RECORDS_TABLE = "health_records";
+  const BUCKET = "health-records";
+
+  // Expose globally for inline buttons
+  window.login = login;
+  window.signup = signup;
+  window.showSignUp = showSignUp;
+  window.hideSignUp = hideSignUp;
+  window.uploadFile = uploadFile;
+  window.logout = logout;
+  window.deleteFile = deleteFile;
+
+  // UI
+  function showSignUp(){
+    document.getElementById('auth-section').classList.add('hidden');
+    document.getElementById('signup-section').classList.remove('hidden');
+  }
+  function hideSignUp(){
+    document.getElementById('signup-section').classList.add('hidden');
+    document.getElementById('auth-section').classList.remove('hidden');
+  }
+
+  // SIGNUP (***FIXED: password changed to dob***)
+  async function signup(){
+    const name=document.getElementById("signup-name").value.trim();
+    const phone=document.getElementById("signup-phone").value.trim();
+    const dob=document.getElementById("signup-password").value.trim(); // <-- Variable renamed to 'dob'
+
+    if(!name||!phone||!dob){alert("Please fill all fields.");return;}
+
+    const { data: existing } = await supabase
+      .from(USERS_TABLE).select("phone").eq("phone",phone);
+
+    if(existing && existing.length>0){
+      alert("Phone already registered. Please login.");
+      hideSignUp();return;
+    }
+
+    const { error } = await supabase.from(USERS_TABLE)
+      .insert([{name, phone, dob}]); // <-- Correctly inserting 'dob'
+
+    if(error){alert("Signup failed: "+error.message);return;}
+    alert("Signup successful! Please login now.");
+    hideSignUp();
+  }
+
+  // LOGIN (***FIXED: password changed to dob***)
+  async function login(){
+    const phone=document.getElementById("phone").value.trim();
+    const dob=document.getElementById("dob").value.trim(); // <-- Variable renamed to 'dob'
+
+    if(!phone||!dob){alert("Enter phone & DOB.");return;}
+
+    const { data, error } = await supabase
+      .from(USERS_TABLE).select("*")
+      .eq("phone",phone).eq("dob",dob); // <-- Correctly querying with 'dob'
+
+    if(error){alert("Login failed: "+error.message);return;}
+    if(!data||data.length===0){alert("Invalid phone or DOB.");return;}
+
+    const user=data[0];
+    localStorage.setItem("loggedUser",JSON.stringify(user));
+    alert("Login successful!");
+    document.getElementById("auth-section").classList.add("hidden");
+    document.getElementById("upload-section").classList.remove("hidden");
+    document.getElementById("user-name").value=user.name||"";
+    loadFiles();
+  }
+
+  // LOGOUT
+  function logout(){
+    localStorage.removeItem("loggedUser");
+    document.getElementById("upload-section").classList.add("hidden");
+    document.getElementById("auth-section").classList.remove("hidden");
+    document.getElementById("phone").value="";
+    document.getElementById("dob").value="";
+  }
+
+  // UPLOAD FILE
+  async function uploadFile(){
+    const user=JSON.parse(localStorage.getItem("loggedUser"));
+    if(!user){alert("Please login again.");return;}
+    const file=document.getElementById("report-file").files[0];
+    const name=document.getElementById("user-name").value.trim();
+    const hospital=document.getElementById("hospital-name").value.trim();
+    const title=document.getElementById("file-title").value.trim();
+    if(!file||!name||!hospital||!title){alert("Please fill all fields.");return;}
+
+    const path=`${user.phone}/${Date.now()}_${file.name}`;
+    const { error:upErr } = await supabase.storage.from(BUCKET).upload(path,file);
+    if(upErr){alert("Upload failed: "+upErr.message);return;}
+
+    // user.dob is correctly used here
+    const { error:dbErr } = await supabase.from(RECORDS_TABLE)
+      .insert([{phone:user.phone,dob:user.dob,name,hospital_name:hospital,
+                file_name:title,file_url:path,created_at:new Date()}]);
+    if(dbErr){alert("DB error: "+dbErr.message);return;}
+
+    alert("File uploaded successfully!");
+    document.getElementById("report-file").value="";
+    document.getElementById("file-title").value="";
+    document.getElementById("hospital-name").value="";
+    loadFiles();
+  }
+
+  // LOAD FILES
+  async function loadFiles(){
+    const user=JSON.parse(localStorage.getItem("loggedUser"));
+    if(!user)return;
+    const { data,error } = await supabase.from(RECORDS_TABLE)
+      .select("*").eq("phone",user.phone).order("id",{ascending:false});
+    if(error){console.error(error);return;}
+    const list=document.getElementById("user-files");
+    list.innerHTML="";
+    if(!data||data.length===0){list.innerHTML="<li>No files uploaded.</li>";return;}
+
+    for(const rec of data){
+      let fileLink="#";
+      const { data:signed } = await supabase.storage.from(BUCKET)
+        .createSignedUrl(rec.file_url,3600);
+      if(signed && signed.signedUrl) fileLink=signed.signedUrl;
+
+      const li=document.createElement("li");
+      li.innerHTML=`<strong>Patient:</strong> ${rec.name} |
+        <strong>Hospital:</strong> ${rec.hospital_name} |
+        <strong>File:</strong> <a href="${fileLink}" target="_blank">${rec.file_name}</a>
+        <button onclick="deleteFile('${rec.file_url}',${rec.id})">Delete</button>`;
+      list.appendChild(li);
+    }
+  }
+
+  // DELETE FILE
+  async function deleteFile(filePath,id){
+    if(!confirm("Delete this file?"))return;
+    const { error:stErr }=await supabase.storage.from(BUCKET).remove([filePath]);
+    if(stErr){alert("Storage delete failed: "+stErr.message);return;}
+    const { error:dbErr }=await supabase.from(RECORDS_TABLE).delete().eq("id",id);
+    if(dbErr){alert("DB delete failed: "+dbErr.message);return;}
+    alert("File deleted successfully!");
+    loadFiles();
+  }
+
+  // AUTO LOGIN RESTORE
+  document.addEventListener("DOMContentLoaded",()=>{
+    const user=JSON.parse(localStorage.getItem("loggedUser"));
+    if(user){
+      document.getElementById("auth-section").classList.add("hidden");
+      document.getElementById("upload-section").classList.remove("hidden");
+      document.getElementById("user-name").value=user.name||"";
+      loadFiles();
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home Remedies - Heal Connect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Heal Connect</h1>
+    <p>Your Trusted Health Friend</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="remedies.html">Natural Remedies</a>
+      <a href="fitness.html">Fitness</a>
+      <a href="hospital locator.html">Hospital Locator</a>
+      <a href="diet plans.html">Diet Plans</a>
+      <a href="schemes.html">Medical Schemes</a>
+      <a href="women care.html">Women Care</a>
+      <a href="emergency tips.html">Emergency Tips</a>
+      <a href="skin care.html">Skincare Tips</a>     
+      <a href="games.html">Games</a>
+      <a href="record.html">Health Record</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Natural Home Remedies</h2>
+      <p>Explore trusted home remedies for common health issues using ingredients from your kitchen!</p>
+    </section>
+
+
+      
+<div class="remedies-container">
+  <div class="remedy-box" onclick="showDetails(this, 'Headache')">Headache</div>
+  <div class="remedy-box" onclick="showDetails(this, 'Cold & Cough')">Cold & Cough</div>
+  <div class="remedy-box" onclick="showDetails(this, 'Body Pains')">Body Pains</div>
+  <div class="remedy-box" onclick="showDetails(this, 'fever')">Fever</div>
+  <div class="remedy-box" onclick="showDetails(this, 'hair care')">Hair Care</div>
+  <div class="remedy-box" onclick="showDetails(this, 'Grayhair')">Premature Greying of Hair</div>
+  <div class="remedy-box" onclick="showDetails(this, 'weightloss')">Weight Loss</div>
+  <div class="remedy-box" onclick="showDetails(this, 'indigestion, gas & bloating.')">Indigestion, Gas & Bloating</div>
+  <div class="remedy-box" onclick="showDetails(this, 'sleep issues / insomnia')">Sleep Issues / Insomnia</div>
+  <div class="remedy-box" onclick="showDetails(this, 'stress & anxiety')">Stress & Anxiety</div>
+  <div class="remedy-box" onclick="showDetails(this, 'immunity boost')">Immunity Boost</div>
+  <div class="remedy-box" onclick="showDetails(this, 'sore throat / tonsillitis')">Sore Throat / Tonsillitis</div>
+  <div class="remedy-box" onclick="showDetails(this, 'constipation')">Constipation</div>
+  <div class="remedy-box" onclick="showDetails(this, 'dizziness / weakness')">Dizziness / Weakness</div>
+  <div class="remedy-box" onclick="showDetails(this, 'acidity & heartburn')">Acidity & Heartburn</div>
+  <div class="remedy-box" onclick="showDetails(this, 'dehydration')">Dehydration</div>
+  <div class="remedy-box" onclick="showDetails(this, 'lowbp')">Low Blood Pressure (Hypotension)</div>
+  <div class="remedy-box" onclick="showDetails(this, 'highbp')">High Blood Pressure (Hypertension)</div>
+  <div class="remedy-box" onclick="showDetails(this, 'darkcircles')">Dark Circles / Puffy Eyes</div>
+  <div class="remedy-box" onclick="showDetails(this, 'cracked heels')">Cracked Heels</div>
+  <div class="remedy-box" onclick="showDetails(this, 'mouth ulcers')">Mouth Ulcers</div>
+  <div class="remedy-box" onclick="showDetails(this, 'nail health')">Brittle Nails / Nail Health</div>
+</div>
+
+<div id="remedy-detail" class="detail-section">
+  <button onclick="hideDetails()" class="back-btn">← Back to Remedies</button>
+  <h2 id="remedy-title"></h2>
+  <p id="remedy-description"></p>
+</div>
+ </section>
+  </main>
+
+  <footer>
+    © 2025 Heal Connect. All Rights Reserved.
+  </footer>
+<script>
+ const data = {
+  "Headache": `
+    <h3>Natural Remedies for Headache</h3>
+  <h3>Tension Headache (forehead, neck area)</h3>
+  <p><strong>1. Peppermint Oil<br></strong>
+  <b>How to use:</b> Apply a few drops on temples and forehead.<br>
+  <b>Effect:</b> Relieves muscle tension and increases blood flow.<br>
+
+  <strong>2. Ginger Tea</strong><br>
+  <b>How to use:</b> Boil ginger slices in water, strain, and drink.<br>
+  <b>Effect:</b> Reduces inflammation that causes pain.</p>
+
+  <h3>Sinus Headache (cheeks, nose, around eyes)</h3>  <strong>1. Eucalyptus Oil Steam</strong><br>
+  <b>How to use:</b> Add a few drops to hot water, inhale steam.<br>
+  <b>Effect:</b> Clears sinus blockage and relieves pressure.<br>
+
+  <strong>2. Warm Compress</strong><br>
+  <b>How to use:</b> Apply warm cloth to sinus areas (forehead, nose).<br>
+  <b>Effect:</b> Reduces nasal congestion and eases pain.</p>
+
+  <h3>Migraine (one side of head, nausea, light sensitivity)</h3>
+  <strong>1.Lavender Oil</strong><br>
+  <b>How to use:</b> Inhale or rub diluted oil on temples.<br>
+  <b>Effect:</b> Calms the nervous system.<br>
+  <strong>2.Caffeine + Lemon</strong><br>
+  <b>How to use:</b> Mix lemon juice in black tea or coffee.<br>
+  <b>Effect:</b> Caffeine constricts blood vessels and reduces migraine pain (in small amounts).<br><br></p>
+  <p3><strong>Tip:</strong> Take short breaks from screens to avoid strain headaches.</p3>
+  `,
+  "Body Pains": `
+    <h3>Natural Remedies for Body Pains</h3>
+
+<h3>Muscle Pain (arms, legs, shoulders)</h3>
+<strong>1.Turmeric + Warm Milk</strong><br>
+
+
+<b>How to use:</b> Mix 1 tsp turmeric + pinch of black pepper in warm milk.<br>
+
+<b>Effect:</b> Anti-inflammatory,heals muscle pain.<br>
+
+
+<strong>2.Epsom Salt Bath</strong><br>
+
+
+<b>How to use:</b> Add 1 cup to warm water bath.<br>
+
+
+<b>Effect: </b>Relaxes muscles, eases soreness (rich in magnesium).<br>
+
+
+<h3>Joint Pain (knees, elbows)</h3>
+
+<strong>1.Mustard Oil + Garlic Massage</strong><br>
+
+<b>How to use:</b> Heat mustard oil with crushed garlic, cool slightly, apply to joints.<br>
+
+<b>Effect:</b> Stimulates circulation and reduces stiffness.<br>
+
+
+<strong>2.Fenugreek Paste</strong><br>
+
+<b>How to use:</b> Soak seeds, grind into paste, apply to joints<br>
+
+<b> Effect:</b>  Anti-inflammatory for arthritis-type pain<br>
+
+
+
+
+<h3>Back Pain</h3>
+
+<strong>1.Ginger Compress</strong><br>
+
+<b>How to use:</b> Boil ginger in water, soak cloth, apply warm compress<br>
+
+<b>Effect:</b> Reduces inflammation and improves circulation<br>
+
+
+<strong>2.Castor Oil Massage</strong><br>
+
+<b>How to use:</b> Warm and massage over lower back<br>
+
+<b>Effect:</b> Pain relief and muscle relaxation<br>
+
+
+    <strong>Tip:</strong> Avoid cold drinks and rest well</p>
+  `,
+
+  "Cold & Cough": `
+    <h3>Natural Remedies for Cold & Cough</h3>
+
+  <p><strong>Symptoms:</strong> Runny nose, sneezing, sore throat, chest congestion<br><br>
+
+<strong>1. Turmeric Milk (Haldi Doodh)</strong><br>
+<b>How to use:</b> Boil 1 cup of milk with ½ tsp turmeric powder. Drink it warm.<br>
+<b>Timing:</b> Before bedtime<br>
+<b>Duration:</b> 3–5 days<br>
+<b>Effect:</b> Boosts immunity, relieves sore throat, reduces inflammation.<br><br>
+
+<strong>2. Tulsi + Ginger + Honey Concoction</strong><br>
+<b>How to use:</b> Boil 5 tulsi leaves and 1 tsp grated ginger in a cup of water. Add 1 tsp honey after straining.<br>
+<b>Timing:</b> Morning and evening<br>
+<b>Duration:</b> 4–6 days<br>
+<b>Effect:</b> Clears nasal congestion, soothes throat, has antibacterial properties.<br><br>
+
+<strong>3. Steam Inhalation with Eucalyptus Oil</strong><br>
+<b>How to use:</b> Add 2–3 drops of eucalyptus oil to hot water and inhale the steam.<br>
+<b>Timing:</b> Night before sleep<br>
+<b>Duration:</b> Until relief (usually 2–4 days)<br>
+<b>Effect:</b> Opens nasal passages, reduces congestion and irritation.<br><br>
+
+<strong>4. Black Pepper + Honey Paste</strong><br>
+<b>How to use:</b> Mix ½ tsp black pepper powder with 1 tsp honey. Lick slowly.<br>
+<b>Timing:</b> Twice a day (morning and night)<br>
+<b>Duration:</b> 3–4 days<br>
+<b>Effect:</b> Relieves cough and warms the throat.<br>
+</p>
+`,
+  "fever": `
+    <h3>Natural Remedies for Fever</h3>
+<p><strong>Symptoms:</strong> High body temperature, chills, sweating, fatigue, body aches<br><br>
+
+<strong>1. Coriander Seed Water</strong><br>
+<b>How to use:</b> Boil 1 tbsp coriander seeds in 2 cups of water until reduced to half. Strain and drink warm.<br>
+<b>Timing:</b> Twice daily — morning and evening<br>
+<b>Duration:</b> 3–5 days<br>
+<b>Effect:</b> Reduces fever naturally and improves digestion and immunity.<br><br>
+
+<strong>2. Basil (Tulsi) Tea</strong><br>
+<b>How to use:</b> Boil 8–10 tulsi leaves in water, optionally add a pinch of black pepper. Drink warm.<br>
+<b>Timing:</b> 2–3 times daily<br>
+<b>Duration:</b> Until fever subsides<br>
+<b>Effect:</b> Acts as a natural antibiotic and reduces body temperature.<br><br>
+
+<strong>3. Wet Cloth on Forehead</strong><br>
+<b>How to use:</b> Dip a clean cloth in cold water, squeeze out excess, and place on forehead.<br>
+<b>Timing:</b> Every 30 minutes during high fever<br>
+<b>Duration:</b> Until fever reduces<br>
+<b>Effect:</b> Helps lower body temperature quickly.<br><br>
+
+<strong>4. Fenugreek (Methi) Water</strong><br>
+<b>How to use:</b> Soak 1 tbsp fenugreek seeds in a cup of water overnight. Strain and drink the water in the morning.<br>
+<b>Timing:</b> Once a day<br>
+<b>Duration:</b> 3–4 days<br>
+<b>Effect:</b> Helps detoxify the body and reduce fever symptoms.<br>
+</p>
+`,
+
+  "hair care": `
+    <h3>Natural Remedies for Hair Care</h3>
+<p><strong>Symptoms:</strong> Hair fall, dandruff, dry scalp, split ends, dullness<br><br>
+
+<strong>1. Coconut Oil + Curry Leaves Massage</strong><br>
+<b>How to use:</b> Heat 2 tbsp coconut oil with 8–10 curry leaves. Cool slightly and massage into scalp.<br>
+<b>Timing:</b> At night before sleep<br>
+<b>Duration:</b> 3 times a week<br>
+<b>Effect:</b> Nourishes roots, reduces hair fall, and stimulates growth.<br><br>
+
+<strong>2. Aloe Vera Gel Scalp Pack</strong><br>
+<b>How to use:</b> Apply fresh aloe vera gel directly to scalp. Leave for 30 minutes and wash off with mild shampoo.<br>
+<b>Timing:</b> Morning or evening<br>
+<b>Duration:</b> 2 times a week<br>
+<b>Effect:</b> Reduces dandruff, soothes scalp, and adds shine.<br><br>
+
+<strong>3. Onion Juice Application</strong><br>
+<b>How to use:</b> Extract juice from half an onion and apply to scalp using cotton. Leave for 20–30 minutes.<br>
+<b>Timing:</b> Morning<br>
+<b>Duration:</b> 2–3 times a week for 1 month<br>
+<b>Effect:</b> Boosts hair regrowth and improves blood flow to hair follicles.<br><br>
+
+<strong>4. Egg + Curd Hair Mask</strong><br>
+<b>How to use:</b> Mix 1 egg with 2 tbsp curd. Apply to hair length and scalp. Leave for 30 mins and wash with cool water.<br>
+<b>Timing:</b> Once a week<br>
+<b>Duration:</b> 1–2 months<br>
+<b>Effect:</b> Strengthens hair, prevents breakage, and adds softness.<br><br>
+
+<strong>5. Green Tea Rinse</strong><br>
+<b>How to use:</b> Brew 2 green tea bags in hot water. Cool and pour on scalp after shampoo. Do not rinse out.<br>
+<b>Timing:</b> After hair wash<br>
+<b>Duration:</b> Twice a week<br>
+<b>Effect:</b> Prevents hair loss and adds shine.<br>
+</p>
+`,
+
+  "Grayhair": `
+    <h3>Premature Greying of Hair</h3>
+<p><strong>Symptoms:</strong> Premature graying, lack of pigment in hair strands, dry or brittle texture<br><br>
+
+<strong>1. Curry Leaves + Coconut Oil</strong><br>
+<b>How to use:</b> Boil a handful of curry leaves in 3 tbsp coconut oil until black residue forms. Cool and apply to scalp.<br>
+<b>Timing:</b> At night before bed<br>
+<b>Duration:</b> 3–4 times a week<br>
+<b>Effect:</b> Restores melanin in hair follicles, slows down graying.<br><br>
+
+<strong>2. Amla (Indian Gooseberry) Hair Pack</strong><br>
+<b>How to use:</b> Mix 2 tbsp amla powder with water to make a paste. Apply to scalp and hair. Leave for 30 minutes.<br>
+<b>Timing:</b> Morning or evening<br>
+<b>Duration:</b> Twice a week for at least 2 months<br>
+<b>Effect:</b> Rich in Vitamin C, boosts hair pigment and strengthens roots.<br><br>
+
+<strong>3. Black Tea Rinse</strong><br>
+<b>How to use:</b> Brew 2 black tea bags in 2 cups of water. Cool, pour on hair, leave for 30 minutes, then rinse (no shampoo).<br>
+<b>Timing:</b> After hair wash<br>
+<b>Duration:</b> 2–3 times a week<br>
+<b>Effect:</b> Naturally darkens hair and adds shine.<br><br>
+
+<strong>4. Onion Juice + Lemon Juice</strong><br>
+<b>How to use:</b> Mix 2 tbsp onion juice with 1 tsp lemon juice. Apply to scalp with cotton, leave for 30 minutes.<br>
+<b>Timing:</b> Morning<br>
+<b>Duration:</b> 2–3 times a week<br>
+<b>Effect:</b> Increases catalase enzyme, reduces hydrogen peroxide buildup (a cause of graying).<br><br>
+
+<strong>5. Bhringraj Oil Massage</strong><br>
+<b>How to use:</b> Warm bhringraj oil and massage into scalp for 10 minutes.<br>
+<b>Timing:</b> Night before shampoo<br>
+<b>Duration:</b> 3 times a week<br>
+<b>Effect:</b> Deeply nourishes the scalp, prevents premature gray hair.<br>
+</p>
+`,
+  "weightloss": `
+    <p><strong>Symptoms:</strong> Excess body fat, low energy, bloating<br><br>
+
+    <strong>1. Warm Lemon Water</strong><br>
+    <b>How to use:</b> Mix half a lemon and 1 tsp honey in a glass of warm water.<br>
+    <b>Timing:</b> Drink daily on an empty stomach in the morning.<br>
+    <b>Duration:</b> Minimum 30 days for visible results.<br>
+    <b>Effect:</b> Boosts metabolism and aids fat burning.<br><br>
+
+    <strong>2. Ginger Tea</strong><br>
+    <b>How to use:</b> Boil 1-inch ginger in 1.5 cups water for 5–10 minutes. Strain and drink.<br>
+    <b>Timing:</b> Twice daily – after breakfast and evening snack.<br>
+    <b>Duration:</b> Use consistently for 3–4 weeks.<br>
+    <b>Effect:</b> Improves digestion and reduces appetite.<br><br>
+
+    <strong>3. Cumin Water</strong><br>
+    <b>How to use:</b> Soak 1 tsp cumin seeds in water overnight. Boil and drink in morning.<br>
+    <b>Timing:</b> Every morning on an empty stomach.<br>
+    <b>Duration:</b> Continue for at least 2 weeks to start seeing results.<br>
+    <b>Effect:</b> Burns fat and reduces bloating.<br><br>
+
+    <strong>4. Apple Cider Vinegar</strong><br>
+    <b>How to use:</b> Mix 1 tbsp apple cider vinegar in a glass of lukewarm water.<br>
+    <b>Timing:</b> 30 minutes before lunch or dinner (once daily).<br>
+    <b>Duration:</b> Use 2–3 weeks, take a week break, then continue if needed.<br>
+    <b>Effect:</b> Reduces fat storage and controls hunger.<br><br>
+
+    <strong>5. Triphala Powder</strong><br>
+    <b>How to use:</b> Take 1 tsp Triphala powder with warm water before bed.<br>
+    <b>Timing:</b> Night, 30 minutes after dinner.<br>
+    <b>Duration:</b> 21–30 days for natural detox effect.<br>
+    <b>Effect:</b> Detoxifies the body and supports weight management.<br>
+    </p>
+`,
+
+  "indigestion, gas & bloating.": `
+ 
+<p><strong>Symptoms:</strong> Stomach discomfort, heaviness, gas, belching, stomach cramps<br><br>
+
+<strong>1. Fennel Seeds (Saunf) Water</strong><br>
+<b>How to use:</b> Soak 1 tsp fennel seeds in a glass of warm water for 10 minutes. Drink slowly after meals.<br>
+<b>Timing:</b> After meals<br>
+<b>Duration:</b> Daily as needed<br>
+<b>Effect:</b> Relieves gas, reduces bloating, and aids digestion.<br><br>
+
+<strong>2. Ginger + Lemon Juice</strong><br>
+<b>How to use:</b> Mix 1 tsp grated ginger with 1 tsp lemon juice and a pinch of salt. Consume directly.<br>
+<b>Timing:</b> 15–20 minutes before meals<br>
+<b>Duration:</b> Daily for 3–5 days during indigestion<br>
+<b>Effect:</b> Stimulates digestive enzymes and reduces acidity and bloating.<br><br>
+
+<strong>3. Ajwain (Carom Seeds) + Black Salt</strong><br>
+<b>How to use:</b> Mix ½ tsp ajwain with a pinch of black salt. Chew and swallow with warm water.<br>
+<b>Timing:</b> After heavy meals or during discomfort<br>
+<b>Duration:</b> 2–3 times a day as needed<br>
+<b>Effect:</b> Quickly relieves gas and indigestion.<br><br>
+
+<strong>4. Warm Lemon Water</strong><br>
+<b>How to use:</b> Squeeze half a lemon into a glass of warm water and drink slowly.<br>
+<b>Timing:</b> Early morning on an empty stomach<br>
+<b>Duration:</b> Daily for 7 days<br>
+<b>Effect:</b> Detoxifies the stomach, boosts digestion, and relieves bloating.<br><br>
+
+<strong>5. Peppermint Tea</strong><br>
+<b>How to use:</b> Steep peppermint leaves or a tea bag in hot water. Sip slowly.<br>
+<b>Timing:</b> After meals or during gas discomfort<br>
+<b>Duration:</b> 1–2 times a day<br>
+<b>Effect:</b> Soothes the stomach muscles and reduces bloating and cramps.<br>
+</p>
+`,
+  "sleep issues / insomnia": `
+<p><strong>Symptoms:</strong> Trouble falling asleep, waking up frequently at night, tiredness in the morning, restlessness<br><br>
+
+<strong>1. Warm Milk + Nutmeg</strong><br>
+<b>How to use:</b> Add a pinch of nutmeg to a glass of warm milk. Stir well and drink before bed.<br>
+<b>Timing:</b> 20 minutes before bedtime<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Nutmeg acts as a mild sedative; helps calm the mind and promotes deep sleep.<br><br>
+
+<strong>2. Chamomile Tea</strong><br>
+<b>How to use:</b> Brew a chamomile tea bag or 1 tsp dried chamomile flowers in hot water for 5–10 minutes. Drink warm.<br>
+<b>Timing:</b> 30 minutes before sleep<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Reduces anxiety, calms nerves, and helps fall asleep faster.<br><br>
+
+<strong>3. Foot Massage with Coconut or Sesame Oil</strong><br>
+<b>How to use:</b> Warm 1–2 tbsp of coconut or sesame oil and gently massage the soles of your feet.<br>
+<b>Timing:</b> Just before bed<br>
+<b>Duration:</b> Daily or at least 3–4 times a week<br>
+<b>Effect:</b> Relieves stress, activates calming pressure points, and improves sleep quality.<br><br>
+
+<strong>4. Banana + Almonds</strong><br>
+<b>How to use:</b> Eat 1 banana with 4–5 soaked almonds an hour before bed.<br>
+<b>Timing:</b> Evening snack, 1 hour before sleep<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> High in magnesium and tryptophan — both support natural melatonin production.<br><br>
+
+<strong>5. Lavender Essential Oil Diffusion</strong><br>
+<b>How to use:</b> Add 2–3 drops of lavender oil in a diffuser or sprinkle on your pillow.<br>
+<b>Timing:</b> 10 minutes before bed<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Creates a calming atmosphere, lowers heart rate and relaxes the body.<br>
+</p>
+`,
+
+  "stress & anxiety": `
+    <p><strong>Symptoms:</strong> Nervousness, racing thoughts, irritability, insomnia, chest tightness<br><br>
+
+    <strong>1. Ashwagandha Powder</strong><br>
+    <b>How to use:</b> Mix 1 tsp ashwagandha powder in warm milk or water.<br>
+    <b>Timing:</b> Once daily, preferably at night before bed.<br>
+    <b>Duration:</b> Use continuously for 4–6 weeks for noticeable stress relief.<br>
+    <b>Effect:</b> Reduces cortisol levels, calms the mind.<br><br>
+
+    <strong>2. Brahmi Tea</strong><br>
+    <b>How to use:</b> Boil Brahmi leaves or use Brahmi tea bags in hot water.<br>
+    <b>Timing:</b> Morning or late evening.<br>
+    <b>Duration:</b> 3–4 weeks of regular use.<br>
+    <b>Effect:</b> Enhances mental clarity and reduces anxiety.<br><br>
+
+    <strong>3. Lavender Oil Inhalation</strong><br>
+    <b>How to use:</b> Add a few drops of lavender essential oil to a diffuser or inhale directly from a handkerchief.<br>
+    <b>Timing:</b> During stressful periods or before sleep.<br>
+    <b>Duration:</b> Use as needed, safe for daily use.<br>
+    <b>Effect:</b> Instantly calms the nervous system.<br><br>
+
+    <strong>4. Meditation with Deep Breathing</strong><br>
+    <b>How to use:</b> Sit calmly, inhale deeply for 4 seconds, hold for 4 seconds, exhale slowly.<br>
+    <b>Timing:</b> Morning and before bedtime (10 minutes each).<br>
+    <b>Duration:</b> Daily for at least 2–3 weeks for long-term results.<br>
+    <b>Effect:</b> Regulates emotions and balances anxiety.<br><br>
+
+    <strong>5. Tulsi (Holy Basil) Leaves</strong><br>
+    <b>How to use:</b> Chew 4–5 fresh leaves or drink Tulsi tea.<br>
+    <b>Timing:</b> Once or twice a day, after meals.<br>
+    <b>Duration:</b> Daily for 2–4 weeks.<br>
+    <b>Effect:</b> Acts as a natural adaptogen and reduces stress.<br>
+    </p>
+`,
+
+
+  "immunity boost": `
+<p><strong>Symptoms:</strong> Frequent colds, low energy, slow healing, repeated infections<br><br>
+
+<strong>1. Turmeric Milk (Golden Milk)</strong><br>
+<b>How to use:</b> Add ½ tsp turmeric and a pinch of black pepper to 1 cup warm milk. Stir well and drink.<br>
+<b>Timing:</b> At night before bed<br>
+<b>Duration:</b> Daily for 2–3 months<br>
+<b>Effect:</b> Boosts white blood cells, reduces inflammation, and fights infections.<br><br>
+
+<strong>2. Amla (Indian Gooseberry) Juice</strong><br>
+<b>How to use:</b> Drink 30 ml of fresh amla juice on an empty stomach. You can dilute it with warm water.<br>
+<b>Timing:</b> Early morning<br>
+<b>Duration:</b> Daily for long-term immunity<br>
+<b>Effect:</b> Rich in Vitamin C; improves antioxidant levels and immunity defense.<br><br>
+
+<strong>3. Tulsi (Holy Basil) Leaves</strong><br>
+<b>How to use:</b> Chew 4–5 fresh tulsi leaves or drink tulsi tea made by boiling the leaves in water.<br>
+<b>Timing:</b> Morning<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Natural immune-modulator and antibacterial agent.<br><br>
+
+<strong>4. Ginger + Honey Mix</strong><br>
+<b>How to use:</b> Mix 1 tsp fresh ginger juice with 1 tsp honey. Consume directly.<br>
+<b>Timing:</b> Twice a day – morning and evening<br>
+<b>Duration:</b> 7–10 days per month for prevention<br>
+<b>Effect:</b> Anti-inflammatory and antimicrobial; improves respiratory and digestive immunity.<br><br>
+
+<strong>5. Garlic Water</strong><br>
+<b>How to use:</b> Soak 2 crushed garlic cloves in warm water and drink after 10 minutes.<br>
+<b>Timing:</b> Morning on an empty stomach<br>
+<b>Duration:</b> 4–5 times a week<br>
+<b>Effect:</b> Boosts immunity by stimulating protective immune cells and detoxifying the body.<br><br>
+
+<strong>6. Sunlight Exposure</strong><br>
+<b>How to use:</b> Sit in early morning sunlight (before 10 AM) for 15–20 minutes.<br>
+<b>Timing:</b> Morning<br>
+<b>Duration:</b> Daily or at least 5 days a week<br>
+<b>Effect:</b> Activates Vitamin D production which strengthens immunity.<br>
+</p>
+`,
+
+  "sore throat / tonsillitis": `
+<p><strong>Symptoms:</strong> Pain or scratchiness in throat, difficulty swallowing, swollen tonsils, hoarseness<br><br>
+
+<strong>1. Warm Salt Water Gargle</strong><br>
+<b>How to use:</b> Mix ½ tsp salt in a glass of warm water. Gargle and spit (don’t swallow).<br>
+<b>Timing:</b> 3–4 times a day<br>
+<b>Duration:</b> Until symptoms improve (usually 2–3 days)<br>
+<b>Effect:</b> Reduces swelling, clears mucus, and kills bacteria.<br><br>
+
+<strong>2. Turmeric + Warm Water</strong><br>
+<b>How to use:</b> Add ¼ tsp turmeric and a pinch of salt to warm water. Use for gargling.<br>
+<b>Timing:</b> Twice daily<br>
+<b>Duration:</b> 2–3 days<br>
+<b>Effect:</b> Turmeric’s antiseptic properties soothe and heal throat inflammation.<br><br>
+
+<strong>3. Ginger Tea with Honey</strong><br>
+<b>How to use:</b> Boil crushed ginger in water, strain, and mix with 1 tsp honey.<br>
+<b>Timing:</b> 2–3 times a day<br>
+<b>Duration:</b> Until recovery (usually 3–5 days)<br>
+<b>Effect:</b> Ginger reduces pain and honey coats the throat for relief.<br><br>
+
+<strong>4. Steam Inhalation</strong><br>
+<b>How to use:</b> Inhale steam from hot water with a towel over your head. Optional: add a drop of eucalyptus oil.<br>
+<b>Timing:</b> Morning and night<br>
+<b>Duration:</b> 2–4 days<br>
+<b>Effect:</b> Relieves throat dryness and clears nasal passages.<br><br>
+
+<strong>5. Basil (Tulsi) Water</strong><br>
+<b>How to use:</b> Boil 5–6 tulsi leaves in water, strain and sip warm.<br>
+<b>Timing:</b> 2–3 times a day<br>
+<b>Duration:</b> Until symptoms reduce<br>
+<b>Effect:</b> Fights infection and soothes throat pain.<br><br>
+
+<strong>6. Clove Chew</strong><br>
+<b>How to use:</b> Gently chew one clove or keep it in the mouth for 10–15 minutes.<br>
+<b>Timing:</b> As needed<br>
+<b>Duration:</b> 1–2 days<br>
+<b>Effect:</b> Clove has eugenol that reduces throat pain and acts as a mild antiseptic.<br>
+</p>
+`,
+  "constipation": `
+    <h3>Constipation Relief</h3>
+<p><strong>Symptoms:</strong> Infrequent bowel movements, hard stools, bloating, discomfort in abdomen<br><br>
+
+<strong>1. Warm Water with Lemon</strong><br>
+<b>How to use:</b> Squeeze half a lemon in a glass of warm water. Drink on an empty stomach.<br>
+<b>Timing:</b> Early morning<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Stimulates digestion, helps cleanse the colon, and eases bowel movement.<br><br>
+
+<strong>2. Soaked Raisins or Figs</strong><br>
+<b>How to use:</b> Soak 5–6 raisins or 2–3 dried figs in water overnight. Eat them in the morning.<br>
+<b>Timing:</b> Morning before breakfast<br>
+<b>Duration:</b> Daily for at least 7 days<br>
+<b>Effect:</b> High fiber content improves gut movement and relieves constipation naturally.<br><br>
+
+<strong>3. Flaxseeds</strong><br>
+<b>How to use:</b> Mix 1 tsp ground flaxseeds in warm water or sprinkle on curd/oatmeal.<br>
+<b>Timing:</b> Once a day (morning or night)<br>
+<b>Duration:</b> Daily for 1–2 weeks<br>
+<b>Effect:</b> Adds bulk to stool and makes it pass easily due to omega-3 and fiber.<br><br>
+
+<strong>4. Triphala Powder</strong><br>
+<b>How to use:</b> Mix 1 tsp Triphala powder with warm water before sleeping.<br>
+<b>Timing:</b> Night, 30 minutes before bed<br>
+<b>Duration:</b> 3–5 days (consult Ayurvedic doctor if long term)<br>
+<b>Effect:</b> Ancient herbal solution that tones and detoxifies the digestive system.<br><br>
+
+<strong>5. Castor Oil</strong><br>
+<b>How to use:</b> Take 1 tsp of castor oil (preferably with warm milk) only if severely constipated.<br>
+<b>Timing:</b> Early morning on an empty stomach<br>
+<b>Duration:</b> Occasionally (not for daily use)<br>
+<b>Effect:</b> Natural stimulant laxative — helps in fast bowel relief within hours.<br><br>
+
+<strong>6. Ghee + Warm Milk</strong><br>
+<b>How to use:</b> Mix 1 tsp of ghee in a glass of warm milk and drink.<br>
+<b>Timing:</b> At bedtime<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Lubricates intestines and promotes smoother bowel movement.<br>
+</p>
+`,
+  "dizziness / weakness": `
+<p><strong>Symptoms:</strong> Lightheadedness, fatigue, blurry vision, unsteadiness<br><br>
+
+<strong>1. Lemon + Salt Water</strong><br>
+<b>How to use:</b> Squeeze half a lemon in a glass of water and add a pinch of salt and sugar.<br>
+<b>Timing:</b> Morning or anytime during dizziness<br>
+<b>Duration:</b> As needed<br>
+<b>Effect:</b> Replenishes electrolytes and restores energy quickly.<br><br>
+
+<strong>2. Pomegranate Juice</strong><br>
+<b>How to use:</b> Drink 1 glass of fresh pomegranate juice daily.<br>
+<b>Timing:</b> Morning or mid-day<br>
+<b>Duration:</b> Daily for 2–3 weeks<br>
+<b>Effect:</b> Rich in iron and antioxidants — boosts blood levels and reduces weakness.<br><br>
+
+<strong>3. Soaked Almonds + Milk</strong><br>
+<b>How to use:</b> Soak 5–6 almonds overnight, grind them and boil with milk. Drink warm.<br>
+<b>Timing:</b> Morning<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Strengthens nerves and improves brain function — fights fatigue and dizziness.<br><br>
+
+<strong>4. Ginger Tea</strong><br>
+<b>How to use:</b> Boil fresh ginger slices in water, strain, and sip warm.<br>
+<b>Timing:</b> Morning or during dizzy spells<br>
+<b>Duration:</b> Daily or as needed<br>
+<b>Effect:</b> Improves blood circulation and reduces dizziness caused by digestive issues.<br><br>
+
+<strong>5. Buttermilk with Cumin</strong><br>
+<b>How to use:</b> Add a pinch of roasted cumin and salt to buttermilk. Stir well and drink.<br>
+<b>Timing:</b> After meals<br>
+<b>Duration:</b> 3–4 days a week<br>
+<b>Effect:</b> Refreshing and aids digestion — helpful for dizziness from heat or bloating.<br><br>
+
+<strong>6. Banana + Honey</strong><br>
+<b>How to use:</b> Eat 1 ripe banana with 1 tsp honey.<br>
+<b>Timing:</b> As a snack<br>
+<b>Duration:</b> Daily or when weak<br>
+<b>Effect:</b> Provides instant energy and stabilizes blood pressure.<br>
+</p>
+`,
+
+  "acidity & heartburn": `
+<p><strong>Symptoms:</strong> Burning sensation in chest, sour taste in mouth, bloating, discomfort after meals<br><br>
+
+<strong>1. Cold Milk</strong><br>
+<b>How to use:</b> Drink 1 glass of cold, plain milk (without sugar).<br>
+<b>Timing:</b> After meals or during heartburn<br>
+<b>Duration:</b> As needed<br>
+<b>Effect:</b> Neutralizes stomach acid and soothes the digestive tract.<br><br>
+
+<strong>2. Fennel Seeds (Saunf)</strong><br>
+<b>How to use:</b> Chew 1 tsp fennel seeds after meals or boil in water and sip.<br>
+<b>Timing:</b> After lunch/dinner<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Helps digestion and reduces acidity & bloating.<br><br>
+
+<strong>3. Banana</strong><br>
+<b>How to use:</b> Eat 1 ripe banana in the morning or when experiencing acidity.<br>
+<b>Timing:</b> Anytime<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Acts as a natural antacid and protects the stomach lining.<br><br>
+
+<strong>4. Basil Leaves (Tulsi)</strong><br>
+<b>How to use:</b> Chew 3–4 leaves or boil in water and sip warm.<br>
+<b>Timing:</b> Morning or post-meals<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Soothes the stomach and reduces gas and acid production.<br><br>
+
+<strong>5. Jeera Water (Cumin)</strong><br>
+<b>How to use:</b> Boil 1 tsp cumin seeds in water, cool and drink.<br>
+<b>Timing:</b> Morning on empty stomach or after heavy meals<br>
+<b>Duration:</b> Daily or as needed<br>
+<b>Effect:</b> Enhances digestion and prevents acid reflux.<br><br>
+
+<strong>6. Aloe Vera Juice</strong><br>
+<b>How to use:</b> Drink 2 tbsp of pure aloe vera juice (not flavored).<br>
+<b>Timing:</b> Morning on an empty stomach<br>
+<b>Duration:</b> 3–4 days a week<br>
+<b>Effect:</b> Cools the digestive system and helps repair stomach lining.<br>
+</p>
+`,
+  "dehydration": `
+<p><strong>Symptoms:</strong> Dry mouth, fatigue, dizziness, dark urine, low energy, dry skin<br><br>
+
+<strong>1. Oral Rehydration Solution (ORS)</strong><br>
+<b>How to use:</b> Mix 1/2 tsp salt and 6 tsp sugar in 1 liter of clean water. Sip slowly.<br>
+<b>Timing:</b> During or after signs of dehydration<br>
+<b>Duration:</b> Until symptoms improve<br>
+<b>Effect:</b> Quickly replenishes lost fluids and essential electrolytes.<br><br>
+
+<strong>2. Coconut Water</strong><br>
+<b>How to use:</b> Drink 1 glass of fresh coconut water.<br>
+<b>Timing:</b> Once or twice a day<br>
+<b>Duration:</b> Daily during heat or illness<br>
+<b>Effect:</b> Natural electrolyte-rich drink that restores hydration efficiently.<br><br>
+
+<strong>3. Buttermilk + Rock Salt</strong><br>
+<b>How to use:</b> Add a pinch of rock salt and roasted cumin to buttermilk and drink.<br>
+<b>Timing:</b> Afternoon or after heavy physical activity<br>
+<b>Duration:</b> Daily if prone to dehydration<br>
+<b>Effect:</b> Rehydrates and cools the body while aiding digestion.<br><br>
+
+<strong>4. Watermelon or Cucumber Slices</strong><br>
+<b>How to use:</b> Eat fresh watermelon or cucumber during the day.<br>
+<b>Timing:</b> Midday or with meals<br>
+<b>Duration:</b> Daily during summer<br>
+<b>Effect:</b> High water content helps restore hydration naturally.<br><br>
+
+<strong>5. Lemon + Honey Water</strong><br>
+<b>How to use:</b> Mix juice of half a lemon and 1 tsp honey in a glass of water.<br>
+<b>Timing:</b> Morning or after outdoor exposure<br>
+<b>Duration:</b> 1–2 times daily<br>
+<b>Effect:</b> Boosts hydration and energy with natural sugars and minerals.<br><br>
+
+<strong>6. Chia Seeds Soaked in Water</strong><br>
+<b>How to use:</b> Soak 1 tsp chia seeds in a glass of water for 30 mins and drink.<br>
+<b>Timing:</b> Morning or pre-workout<br>
+<b>Duration:</b> 3–4 times a week<br>
+<b>Effect:</b> Chia seeds absorb water and help retain hydration longer in the body.<br>
+</p>
+`,
+
+  "lowbp": `
+    <h3>Low Blood Pressure (Hypotension)</h3>
+<p><strong>Symptoms:</strong> Dizziness, fatigue, blurred vision, fainting, cold skin, lack of concentration<br><br>
+
+<strong>1. Salt Water</strong><br>
+<b>How to use:</b> Mix 1/2 tsp of salt in a glass of water and drink.<br>
+<b>Timing:</b> When feeling symptoms like dizziness or weakness<br>
+<b>Duration:</b> As needed (not daily)<br>
+<b>Effect:</b> Salt increases sodium levels and helps raise blood pressure quickly.<br><br>
+
+<strong>2. Coffee or Tea</strong><br>
+<b>How to use:</b> Drink 1 cup of strong coffee or black tea.<br>
+<b>Timing:</b> During fatigue or early in the day<br>
+<b>Duration:</b> Once a day if needed<br>
+<b>Effect:</b> Temporarily boosts blood pressure by stimulating circulation.<br><br>
+
+<strong>3. Raisins</strong><br>
+<b>How to use:</b> Soak 10–15 raisins overnight and eat on an empty stomach the next morning.<br>
+<b>Timing:</b> Every morning<br>
+<b>Duration:</b> Daily for 2–3 weeks<br>
+<b>Effect:</b> Supports adrenal function and normalizes BP gradually.<br><br>
+
+<strong>4. Tulsi (Basil) Leaves</strong><br>
+<b>How to use:</b> Chew 5–6 fresh leaves or drink tulsi water.<br>
+<b>Timing:</b> Morning on an empty stomach<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Contains vitamin C and magnesium, which help stabilize BP.<br><br>
+
+<strong>5. Beetroot Juice</strong><br>
+<b>How to use:</b> Drink 1 glass of fresh beetroot juice.<br>
+<b>Timing:</b> Morning or post-lunch<br>
+<b>Duration:</b> Daily for 1–2 weeks or until BP stabilizes<br>
+<b>Effect:</b> Rich in antioxidants and iron, helps improve blood flow and pressure.<br><br>
+
+<strong>6. Almond Milk</strong><br>
+<b>How to use:</b> Soak 4–5 almonds overnight, grind, and boil in a cup of milk. Drink warm.<br>
+<b>Timing:</b> Morning<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Nourishes the body and improves circulation and BP stability.<br>
+</p>
+`,
+
+  "highbp": `
+    <h3>High Blood Pressure (Hypertension)</h3>
+<p><strong>Symptoms:</strong> Headache, chest pain, fatigue, vision problems, irregular heartbeat<br><br>
+
+<strong>1. Garlic Cloves</strong><br>
+<b>How to use:</b> Eat 1–2 raw garlic cloves on an empty stomach.<br>
+<b>Timing:</b> Morning<br>
+<b>Duration:</b> Daily for 3–4 weeks<br>
+<b>Effect:</b> Allicin in garlic helps relax blood vessels and lower pressure.<br><br>
+
+<strong>2. Hibiscus Tea</strong><br>
+<b>How to use:</b> Boil hibiscus petals in water and drink as tea.<br>
+<b>Timing:</b> Morning or evening<br>
+<b>Duration:</b> 4–5 times a week<br>
+<b>Effect:</b> Contains bioactive compounds that naturally lower BP.<br><br>
+
+<strong>3. Flaxseeds</strong><br>
+<b>How to use:</b> Add 1 tbsp ground flaxseed to smoothies, curd, or salads.<br>
+<b>Timing:</b> Any time of day<br>
+<b>Duration:</b> Daily for 2–3 months<br>
+<b>Effect:</b> Rich in omega-3 fatty acids, supports heart health and reduces BP.<br><br>
+
+<strong>4. Banana</strong><br>
+<b>How to use:</b> Eat 1 banana per day.<br>
+<b>Timing:</b> Morning or mid-day<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> High potassium helps balance sodium and regulate BP.<br><br>
+
+<strong>5. Amla Juice + Honey</strong><br>
+<b>How to use:</b> Mix 2 tbsp amla juice with 1 tsp honey and consume.<br>
+<b>Timing:</b> Early morning<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Improves blood flow and reduces oxidative stress on arteries.<br><br>
+
+<strong>6. Watermelon Seeds + Poppy Seeds</strong><br>
+<b>How to use:</b> Grind equal quantities and eat 1 tsp on an empty stomach with water.<br>
+<b>Timing:</b> Morning<br>
+<b>Duration:</b> Daily for 3 weeks<br>
+<b>Effect:</b> Acts as a natural vasodilator and keeps BP under control.<br>
+</p>
+`,
+
+  "darkcircles": `
+    <h3>Dark Circles / Puffy Eyes</h3>
+<p><strong>Symptoms:</strong> Darkened skin under the eyes, puffiness, tired look<br><br>
+
+<strong>1. Cucumber Slices</strong><br>
+<b>How to use:</b> Place chilled cucumber slices on eyes for 10–15 minutes.<br>
+<b>Timing:</b> Morning or before bed<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Soothes skin, reduces puffiness, and lightens pigmentation.<br><br>
+
+<strong>2. Potato Juice</strong><br>
+<b>How to use:</b> Grate raw potato, extract juice, apply under eyes with cotton pad.<br>
+<b>Timing:</b> Leave for 15 minutes, then rinse<br>
+<b>Duration:</b> 3–4 times a week<br>
+<b>Effect:</b> Natural bleaching agent that reduces darkness and refreshes skin.<br><br>
+
+<strong>3. Almond Oil</strong><br>
+<b>How to use:</b> Gently massage a few drops under the eyes before sleeping.<br>
+<b>Timing:</b> Night<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Nourishes the skin, reduces pigmentation, and improves texture.<br><br>
+
+<strong>4. Cold Tea Bags (Green or Chamomile)</strong><br>
+<b>How to use:</b> Place used, chilled tea bags on eyes for 10–15 mins.<br>
+<b>Timing:</b> Morning or afternoon<br>
+<b>Duration:</b> 3–4 times a week<br>
+<b>Effect:</b> Antioxidants and tannins help reduce inflammation and dark tone.<br><br>
+
+<strong>5. Rose Water</strong><br>
+<b>How to use:</b> Soak cotton pads in rose water and place on eyes for 10 mins.<br>
+<b>Timing:</b> Morning or bedtime<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Soothes tired eyes and refreshes skin.<br>
+</p>
+`,
+
+  "cracked heels": `
+<p><strong>Symptoms:</strong> Dry, rough, flaky, or bleeding skin on the heels; pain while walking<br><br>
+
+<strong>1. Warm Water Soak + Pumice Stone</strong><br>
+<b>How to use:</b> Soak feet in warm water with a pinch of salt for 15–20 mins, scrub gently with a pumice stone.<br>
+<b>Timing:</b> Before bed<br>
+<b>Duration:</b> 3–4 times a week<br>
+<b>Effect:</b> Softens dead skin and promotes healing.<br><br>
+
+<strong>2. Coconut Oil</strong><br>
+<b>How to use:</b> Apply generously to heels and wear socks overnight.<br>
+<b>Timing:</b> Night<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Deeply moisturizes and prevents infections due to antibacterial properties.<br><br>
+
+<strong>3. Banana + Honey Mask</strong><br>
+<b>How to use:</b> Mash 1 ripe banana with 1 tsp honey and apply on heels for 20 mins, then rinse with warm water.<br>
+<b>Timing:</b> Morning or evening<br>
+<b>Duration:</b> 2–3 times a week<br>
+<b>Effect:</b> Nourishes and repairs cracked skin.<br><br>
+
+<strong>4. Petroleum Jelly + Lemon Juice</strong><br>
+<b>How to use:</b> Mix 1 tbsp petroleum jelly with a few drops of lemon juice and apply before bed.<br>
+<b>Timing:</b> Night<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Heals cracks and locks in moisture.<br><br>
+
+<strong>5. Aloe Vera Gel</strong><br>
+<b>How to use:</b> Apply fresh aloe vera gel directly to clean heels and wear socks overnight.<br>
+<b>Timing:</b> Night<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Speeds up skin regeneration and deeply hydrates.<br>
+</p>
+`,
+  "mouth ulcers": `
+<p><strong>Symptoms:</strong> Painful small sores inside the mouth, burning sensation while eating or drinking<br><br>
+
+<strong>1. Honey</strong><br>
+<b>How to use:</b> Dab a small amount of honey directly on the ulcer 3–4 times a day.<br>
+<b>Timing:</b> After meals and before bed<br>
+<b>Duration:</b> Until healed (typically 3–5 days)<br>
+<b>Effect:</b> Natural antibacterial and soothing agent that speeds healing.<br><br>
+
+<strong>2. Coconut Oil</strong><br>
+<b>How to use:</b> Apply directly on the ulcer or swish a spoonful in the mouth (oil pulling) for 5 minutes.<br>
+<b>Timing:</b> Morning and night<br>
+<b>Duration:</b> Daily until healed<br>
+<b>Effect:</b> Reduces inflammation and pain, prevents infection.<br><br>
+
+<strong>3. Tulsi (Basil) Leaves</strong><br>
+<b>How to use:</b> Chew 4–5 washed tulsi leaves and sip water afterward.<br>
+<b>Timing:</b> Twice a day<br>
+<b>Duration:</b> 3–4 days<br>
+<b>Effect:</b> Heals ulcers and boosts oral hygiene.<br><br>
+
+<strong>4. Baking Soda Rinse</strong><br>
+<b>How to use:</b> Mix 1 tsp baking soda in a glass of warm water and rinse mouth.<br>
+<b>Timing:</b> 2–3 times a day<br>
+<b>Duration:</b> Until relief<br>
+<b>Effect:</b> Neutralizes acid and soothes sore tissue.<br><br>
+
+<strong>5. Licorice Root (Mulethi) Water</strong><br>
+<b>How to use:</b> Soak licorice root in water for a few hours, use the water to rinse mouth.<br>
+<b>Timing:</b> Twice a day<br>
+<b>Duration:</b> 3–5 days<br>
+<b>Effect:</b> Anti-inflammatory and soothing on ulcerated tissue.<br>
+</p>
+`,
+
+  "nail health": `
+    <h3>Brittle Nails / Nail Health</h3>
+<p><strong>Symptoms:</strong> Brittle, weak, yellowing, or slow-growing nails<br><br>
+
+<strong>1. Coconut Oil Massage</strong><br>
+<b>How to use:</b> Warm a small amount of coconut oil and gently massage into nails and cuticles.<br>
+<b>Timing:</b> Night before bed<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Strengthens nails, prevents breakage, and moisturizes cuticles.<br><br>
+
+<strong>2. Lemon Juice + Olive Oil Soak</strong><br>
+<b>How to use:</b> Mix 1 tbsp lemon juice with 2 tbsp olive oil. Slightly warm and soak nails for 10–15 minutes.<br>
+<b>Timing:</b> Evening<br>
+<b>Duration:</b> 3–4 times a week<br>
+<b>Effect:</b> Brightens nails and provides essential nutrients.<br><br>
+
+<strong>3. Biotin-Rich Foods</strong><br>
+<b>Examples:</b> Eggs, almonds, walnuts, sweet potatoes<br>
+<b>Timing:</b> Include in daily diet<br>
+<b>Effect:</b> Boosts nail strength and growth from within.<br><br>
+
+<strong>4. Castor Oil + Vitamin E</strong><br>
+<b>How to use:</b> Mix castor oil with vitamin E capsule oil and massage onto nails.<br>
+<b>Timing:</b> Night<br>
+<b>Duration:</b> Daily<br>
+<b>Effect:</b> Prevents dryness, encourages healthy nail growth.<br><br>
+
+<strong>5. Avoid Excessive Water & Chemicals</strong><br>
+<b>Tip:</b> Wear gloves while doing dishes or cleaning.<br>
+<b>Effect:</b> Prevents softening and splitting of nails.<br>
+</p>
+`
+};
+
+
+  function showDetails(box, key) {
+    const detailSection = document.getElementById("remedy-detail");
+    const container = document.querySelector(".remedies-container");
+
+    if (detailSection.style.display === "block" && document.getElementById("remedy-title").innerText === key) {
+      hideDetails();
+      return;
+    }
+
+    container.style.display = "none";
+    detailSection.style.display = "block";
+    document.getElementById("remedy-title").innerHTML = key;
+    document.getElementById("remedy-description").innerHTML = data[key] || "No details available.";
+  }
+ 
+  function hideDetails() {
+    document.getElementById("remedy-detail").style.display = "none";
+    document.querySelector(".remedies-container").style.display = "flex";
+  }
+</script>
+
+</body>
+</html>

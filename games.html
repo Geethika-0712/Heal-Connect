@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Heal Connect</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+  <style>
+    body {
+      text-align: center;
+    }
+    .box, .summary, .motivation, .progress-note, .gamePath, .gameStage {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 15px;
+      margin: 20px auto;
+      max-width: 500px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      text-align: left;
+      margin: 12px 0;
+      font-size: 18px;
+    }
+    input[type="checkbox"] {
+      margin-right: 10px;
+      transform: scale(1.2);
+    }
+    #completeBtn {
+      margin-top: 15px;
+      padding: 12px 25px;
+      background-color: #2d6a4f;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #completeBtn:disabled {
+      background-color: #ccc;
+    }
+    .streak {
+      font-size: 18px;
+      color: #1b4332;
+    }
+    .motivation p {
+      color: #555;
+      font-size: 16px;
+    }
+    .locked-msg {
+      font-size: 16px;
+      color: #d00000;
+      font-weight: bold;
+    }
+    .unlocked-msg {
+      font-size: 16px;
+      color: #2d6a4f;
+      font-weight: bold;
+    }
+    .gamePath {
+      display: none;
+    }
+    .stage {
+      display: inline-block;
+      width: 100px;
+      height: 100px;
+      margin: 10px;
+      border-radius: 12px;
+      background: #ccc;
+      color: white;
+      font-weight: bold;
+      line-height: 100px;
+      cursor: not-allowed;
+      position: relative;
+    }
+    .stage.unlocked {
+      background: #2d6a4f;
+      cursor: pointer;
+    }
+    .stage::after {
+      content: "🔒";
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 18px;
+    }
+    .stage.unlocked::after {
+      content: "";
+    }
+    .gameStage {
+      display: none;
+    }
+    .tapBtn {
+      width: 120px;
+      height: 120px;
+      background: #ff595e;
+      color: white;
+      font-size: 18px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    #score {
+      font-size: 20px;
+      margin-top: 10px;
+      color: #1b4332;
+    }
+  </style>
+<body>
+  <header>
+    <h1>Heal Connect</h1>
+    <p>Your Trusted Health Friend</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="remedies.html">Natural Remedies</a>
+      <a href="fitness.html">Fitness</a>
+      <a href="hospital locator.html">Hospital Locator</a>
+      <a href="diet plans.html">Diet Plans</a>
+      <a href="schemes.html">Medical Schemes</a>
+      <a href="women care.html">Women Care</a>
+      <a href="emergency tips.html">Emergency Tips</a>
+      <a href="skin care.html">Skincare Tips</a>
+      <a href="games.html">Games</a>
+      <a href="record.html">Health Record</a>
+    </nav>
+  </header>
+
+  <h1>🌟 Daily Health Quest + Game 🌟</h1>
+
+  <div class="motivation">
+    <strong>🧠 Today’s Boost:</strong>
+    <p id="dailyQuote"></p>
+  </div>
+
+  <div class="box">
+    <label><input type="checkbox" class="task"> 💧 <strong>Mission Hydrate:</strong> Drink 3L of water</label>
+    <label><input type="checkbox" class="task"> 🍎 <strong>Fruit Fuel:</strong> Eat at least 1 fruit</label>
+    <label><input type="checkbox" class="task"> ❌ <strong>Junk-Free Zone:</strong> Avoid junk food</label>
+    <label><input type="checkbox" class="task"> 🏃‍♀️ <strong>Power Move:</strong> 30 min workout</label>
+    <label><input type="checkbox" class="task"> 😴 <strong>Deep Recharge:</strong> 7 hrs sleep</label>
+    <button id="completeBtn" disabled onclick="completeDay()">✅ Complete Day</button>
+    <p id="successMsg" style="color: green;"></p>
+  </div>
+
+  <div class="summary">
+    <p class="streak" id="streakDisplay">Current Streak: 0 Days</p>
+    <p id="lastDateDisplay"></p>
+  </div>
+
+  <div class="progress-note" id="unlockMessage"></div>
+
+  <!-- GAME PATH -->
+ <div class="gamePath" id="gamePath">
+  <h2>🎮 Game Path</h2>
+  <div class="stage" id="stage1" onclick="openStage(1)">Stage 1</div> 
+  
+  <div class="stage" id="stage2" onclick="openStage(2)">Stage 2</div>
+  <div class="stage" id="stage3" onclick="openStage(3)">Stage 3</div>
+  
+  <div class="stage" id="stage4">Stage 4</div>
+  <div class="stage" id="stage5">Stage 5</div>
+</div>
+
+<div class="gameStage" id="gameStage2">
+  <h3>✨ Stage 2: Mental Match</h3>
+  <p>Coming Soon!</p>
+</div>
+
+<div class="gameStage" id="gameStage3">
+  <h3>💪 Stage 3: Fitness Challenge</h3>
+  <p>Coming Soon!</p>
+</div>
+
+  <!-- STAGE 1 GAME -->
+  <div class="gameStage" id="gameStage1">
+    <h3>⭐ Stage 1: Catch the Star</h3>
+    <p>Catch the star 5 times within 30 seconds!</p>
+    <button onclick="startGame1()">Start Game</button>
+    <div id="starGameArea" style="position: relative; width: 300px; height: 300px; margin: 20px auto;"></div>
+    <p id="score"></p>
+  </div>
+
+  <footer>
+    <p>© 2025 Heal Connect. All Rights Reserved.</p>
+  </footer>
+
+<!-- START OF UPDATED SCRIPT -->
+<script>
+const STREAK_KEY = 'dailyHealthStreak';
+const DATE_KEY = 'lastCompleteDate';
+const STAGE_INDEX_KEY = 'stageIndex'; // New key to rotate stages
+const completeBtn = document.getElementById('completeBtn');
+const checkboxes = document.querySelectorAll('.task');
+const streakDisplay = document.getElementById('streakDisplay');
+const lastDateDisplay = document.getElementById('lastDateDisplay');
+const unlockMessage = document.getElementById('unlockMessage');
+const gamePath = document.getElementById('gamePath');
+const stages = document.querySelectorAll('.stage');
+const stage1 = document.getElementById('stage1');
+const gameStage1 = document.getElementById('gameStage1');
+const scoreDisplay = document.getElementById('score');
+const stageNames = ["Stage 1", "Stage 2", "Stage 3", "Stage 4", "Stage 5"];
+let tapCount = 0, timeLeft = 30, timer;
+
+function getTodayDateStr() {
+  return new Date().toISOString().split('T')[0];
+}
+
+function getNextStageIndex() {
+  return parseInt(localStorage.getItem(STAGE_INDEX_KEY) || 0);
+}
+
+function setNextStageIndex(index) {
+  localStorage.setItem(STAGE_INDEX_KEY, index);
+}
+
+function loadStreak() {
+  const streak = parseInt(localStorage.getItem(STREAK_KEY)) || 0;
+  const lastDate = localStorage.getItem(DATE_KEY) || 'Never';
+  streakDisplay.textContent = `Current Streak: ${streak} Days`;
+  lastDateDisplay.textContent = `Last Completed: ${lastDate}`;
+
+  const currentStage = getNextStageIndex();
+  if (streak !== 0 && streak % 3 === 0) {
+    gamePath.style.display = 'block';
+    stages.forEach((s, i) => {
+      if (i === currentStage) {
+        s.classList.add('unlocked');
+        s.onclick = () => openStage(i + 1);
+        unlockMessage.innerHTML = `<p class="unlocked-msg">🎉 ${stageNames[i]} Unlocked! Tap to Play!</p>`;
+      } else {
+        s.classList.remove('unlocked');
+        s.onclick = null;
+      }
+    });
+  } else {
+    unlockMessage.innerHTML = `<p class="locked-msg">🔒 ${3 - (streak % 3)} more day(s) to unlock next stage.</p>`;
+  }
+}
+
+function checkAllTasks() {
+  completeBtn.disabled = ![...checkboxes].every(cb => cb.checked);
+}
+checkboxes.forEach(cb => cb.addEventListener('change', checkAllTasks));
+
+function completeDay() {
+  const today = getTodayDateStr();
+  const lastDate = localStorage.getItem(DATE_KEY);
+  if (lastDate === today) {
+    alert("Already done for today!");
+    return;
+  }
+  let streak = parseInt(localStorage.getItem(STREAK_KEY) || 0);
+  const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+  streak = (lastDate === yesterday.toISOString().split('T')[0] || !lastDate) ? streak + 1 : 1;
+  localStorage.setItem(STREAK_KEY, streak);
+  localStorage.setItem(DATE_KEY, today);
+
+  // If this is a new unlock, increment stage index
+  if (streak % 3 === 0) {
+    const nextStage = (getNextStageIndex() + 1) % 5;
+    setNextStageIndex(nextStage);
+  }
+
+  document.getElementById('successMsg').textContent = "✅ Well done! Streak updated!";
+  completeBtn.disabled = true;
+  checkboxes.forEach(cb => cb.checked = false);
+  loadStreak();
+}
+
+function openStage(stageNum) {
+  for (let i = 1; i <= 5; i++) {
+    const block = document.getElementById(`gameStage${i}`);
+    if (block) block.style.display = i === stageNum ? 'block' : 'none';
+  }
+  if (stageNum === 1) {
+    document.getElementById('starGameArea').innerHTML = '';
+    scoreDisplay.textContent = '';
+    clearInterval(timer);
+  }
+}
+
+function startGame1() {
+  tapCount = 0;
+  timeLeft = 30;
+  scoreDisplay.textContent = `Score: 0/5 | Time left: ${timeLeft}s`;
+  spawnStar();
+  timer = setInterval(() => {
+    timeLeft--;
+    scoreDisplay.textContent = `Score: ${tapCount}/5 | Time left: ${timeLeft}s`;
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      document.getElementById('starGameArea').innerHTML = '';
+      scoreDisplay.textContent = "⏱️ Time's up! Try again tomorrow!";
+    }
+  }, 1000);
+}
+
+function spawnStar() {
+  const area = document.getElementById('starGameArea');
+  area.innerHTML = '';
+  const star = document.createElement('div');
+  star.textContent = '⭐';
+  star.style.position = 'absolute';
+  star.style.fontSize = '32px';
+  star.style.cursor = 'pointer';
+  star.style.left = Math.floor(Math.random() * 260) + 'px';
+  star.style.top = Math.floor(Math.random() * 260) + 'px';
+  star.onclick = () => {
+    tapCount++;
+    if (tapCount >= 5) {
+      clearInterval(timer);
+      area.innerHTML = "🎉 You caught all the stars!";
+      scoreDisplay.textContent = "";
+    } else {
+      spawnStar();
+    }
+  };
+  area.appendChild(star);
+}
+
+window.onload = () => {
+  const quotes = [
+    "Small wins today build big victories tomorrow!",
+    "Stay consistent, not perfect.",
+    "You’re already doing better than yesterday!",
+    "Progress, not pressure!",
+    "Focus on health, and energy will follow!"
+  ];
+  document.getElementById('dailyQuote').textContent = quotes[Math.floor(Math.random() * quotes.length)];
+
+  const today = getTodayDateStr();
+  if (localStorage.getItem(DATE_KEY) === today) {
+    document.getElementById('successMsg').textContent = "You’ve already completed today! ✅";
+    checkboxes.forEach(cb => cb.checked = true);
+    completeBtn.disabled = true;
+  }
+  loadStreak();
+};
+</script>
+<!-- END OF UPDATED SCRIPT -->
+
+</body>
+</html>
